@@ -1,0 +1,26 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Portfoilo.Entities;
+
+namespace Portfoilo.DataAccess
+{
+	public class PortfoiloDbContext : DbContext
+	{
+		// 1. ADIM: Dışarıdan gelen ayarları kabul eden Constructor
+		public PortfoiloDbContext(DbContextOptions<PortfoiloDbContext> options) : base(options)
+		{
+		}
+
+		// 2. ADIM: OnConfiguring'i artık silebiliriz çünkü ayarlar Program.cs'ten gelecek.
+		// Ama istersen boş bırakabilirsin veya tamamen kaldırabilirsin.
+
+		public DbSet<Admin> Admins { get; set; }
+		public DbSet<Profile> Profiles { get; set; }
+		public DbSet<Career> Careers { get; set; }
+		public DbSet<Stat> Stats { get; set; }
+		public DbSet<Project> Projects { get; set; }
+		public DbSet<ProjectImage> ProjectImages { get; set; }
+		public DbSet<Social> Socials { get; set; }
+		public DbSet<Playlist> Playlists { get; set; }
+		public DbSet<ContactMessage> ContactMessages { get; set; }
+	}
+}
