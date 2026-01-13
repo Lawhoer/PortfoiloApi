@@ -16,5 +16,6 @@ namespace Portfoilo.DataAccess.Abstract
 		Task DeleteAsync(T entity);  // Entity alıyor - kontrol yok
 		Task<List<T>> GetAllAsync();
 		Task<T?> GetByIdAsync(int id);
+		Task<bool> AnyEntityAsync<TTarget>(int id) where TTarget : class, IEntity;
 	}
 }

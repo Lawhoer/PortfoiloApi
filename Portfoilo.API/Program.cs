@@ -1,5 +1,6 @@
 // Uygulamanýn temelini atar. Ayarlar (appsettings.json), loglama ve çevre deðiþkenlerini yükler.
 using Microsoft.EntityFrameworkCore;
+using Portfoilo.API.Middlewares;
 using Portfoilo.Business.Abstract;
 using Portfoilo.Business.Concrete;
 using Portfoilo.DataAccess;
@@ -15,6 +16,7 @@ builder.Services.AddControllers();
 // ConnectionString ismini appsettings.json dosyanla ayný yapmalýsýn.
 builder.Services.AddDbContext<PortfoiloDbContext>(options =>
 	options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 // 2. DataAccess Katmaný Kaydý
 // Birisi IAdminRepository istediðinde ona AdminRepository nesnesi ver.
 builder.Services.AddScoped<IAdminRepository, AdminRepository>();
@@ -60,6 +62,7 @@ builder.Services.AddSwaggerGen();
 // Bu satýrdan sonra artýk uygulamanýn yapýsýný inþa eder. Bundan sonra isteklerin (Request) hangi duraklardan geçebileceðini belirleriz.
 var app = builder.Build();
 
+app.UseMiddleware<ExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {

@@ -52,5 +52,11 @@ namespace Portfoilo.DataAccess.Contrete
 			await _context.SaveChangesAsync();
 			return entity;
 		}
+
+		public virtual async Task<bool> AnyEntityAsync<T>(int id) where T : class, IEntity
+		{
+			// Bu satır sihirli satırdır: T ne olursa olsun, T tablosuna gider!
+			return await _context.Set<T>().AnyAsync(x => x.Id == id);
+		}
 	}
 }

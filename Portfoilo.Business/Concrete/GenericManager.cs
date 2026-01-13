@@ -1,7 +1,9 @@
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.DataAccess.Contrete;
+using Portfoilo.Entities;
 using Portfoilo.Entities.Abstract;
+using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {
@@ -18,56 +20,39 @@ namespace Portfoilo.Business.Concrete
 		{
 			if(entity.Id != 0)
 			{
-				throw new Exception("Yeni kayýt oluþtururken ID gönderilmemelidir. ID sistem tarafýndan otomatik atanýr.");
+				throw new BusinessException("Yeni kayýt oluþtururken ID gönderemezsiniz!");
 			}
+
+			// FK Kontrollerini merkezi metoda gönderiyoruz
+			await CheckForeignKeys(entity);
+
 			return await _repository.AddAsync(entity);
 		}
 
-		public virtual async Task<T?> UpdateAsync(T entity)
+		public virtual async Task<T> UpdateAsync(T entity)
 		{
 			if (entity.Id <= 0)
-				throw new Exception(" Geçerli bir ID girilmelidir.");
+				throw new BusinessException("Güncelleme iþlemi için geçerli bir ID gereklidir!");
 
 			// 1. Ýþ kuralý: Güncellenmek istenen kayýt veritabanýnda var mý? (Senin mevcut kodun)
-			var existing = await _repository.GetByIdAsync(entity.Id);
-			if (existing == null) return null;
+			var exists = await _repository.AnyEntityAsync<T>(entity.Id);
+			if (!exists)
+				throw new NotFoundException($"{entity.Id} ID'li kayýt bulunamadý.");
 
-			// 2. Akýllý FK Kontrolü (Pattern Matching)
-			if (entity is IBelongsToProfile profileEntity)
-			{
-				// Eðer bu nesne bir ProfileID taþýyorsa, o profilin varlýðýný kontrol et
-				var profileExists = await _repository.GetByIdAsync(profileEntity.ProfileID);
-				if (profileExists == null)
-				{
-					// Burasý önemli: 500 hatasý yerine kontrollü bir hata fýrlatýyoruz
-					throw new Exception($"{profileEntity.ProfileID} ID'li profil bulunamadý. Güncelleme yapýlamaz!");
-				}
-			}
-
-			// 2. Akýllý FK Kontrolü (Pattern Matching)
-			if (entity is IBelongsToProject projectEntity)
-			{
-				// Eðer bu nesne bir ProjectID taþýyorsa, o projenin varlýðýný kontrol et
-				var profileExists = await _repository.GetByIdAsync(projectEntity.ProjectID);
-				if (profileExists == null)
-				{
-					// Burasý önemli: 500 hatasý yerine kontrollü bir hata fýrlatýyoruz
-					throw new Exception($"{projectEntity.ProjectID} ID'li proje bulunamadý. Güncelleme yapýlamaz!");
-				}
-			}
+			// FK Kontrollerini merkezi metoda gönderiyoruz
+			await CheckForeignKeys(entity);
 
 			return await _repository.UpdateAsync(entity);
 		}
 
-		public virtual async Task<bool> DeleteAsync(int id)
+		public virtual async Task DeleteAsync(int id)
 		{
 			// Ýþ kuralý: Kayýt var mý kontrol et
 			var existing = await _repository.GetByIdAsync(id);
 			if (existing == null)
-				return false;
+				throw new NotFoundException($"{id} ID'li kayýt bulunamadý, silme iþlemi baþarýsýz.");
 
 			await _repository.DeleteAsync(existing);
-			return true;
 		}
 
 		public virtual async Task<List<T>> GetAllAsync()
@@ -75,9 +60,37 @@ namespace Portfoilo.Business.Concrete
 			return await _repository.GetAllAsync();
 		}
 
-		public virtual async Task<T?> GetByIdAsync(int id)
+		public virtual async Task<T> GetByIdAsync(int id)
 		{
-			return await _repository.GetByIdAsync(id);
+			var result = await _repository.GetByIdAsync(id);
+			if (result == null)
+			{
+				throw new NotFoundException($"{id} ID'li kayýt bulunamadý.");
+			}
+			return result;
 		}
+
+
+		// --- YARDIMCI METOT (Kod Tekrarýný Önler) ---
+		private async Task CheckForeignKeys(T entity)
+		{
+			// Profile Kontrolü
+			if (entity is IBelongsToProfile profileEntity)
+			{
+				var exists = await _repository.AnyEntityAsync<Profile>(profileEntity.ProfileID);
+				if (!exists)
+					throw new NotFoundException($"{profileEntity.ProfileID} ID'li Profil bulunamadý!");
+			}
+
+			// Project Kontrolü
+			if (entity is IBelongsToProject projectEntity)
+			{
+				var exists = await _repository.AnyEntityAsync<Project>(projectEntity.ProjectID);
+				if (!exists)
+					throw new NotFoundException($"{projectEntity.ProjectID} ID'li Proje bulunamadý!");
+			}
+		}
+
+
 	}
 }

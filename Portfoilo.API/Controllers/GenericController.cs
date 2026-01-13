@@ -34,11 +34,7 @@ namespace Portfoilo.API.Controllers
 		public virtual async Task<IActionResult> GetById(int id)
 		{
 			var result = await _service.GetByIdAsync(id);
-			if (result != null)
-			{
-				return Ok(result);
-			}
-			return NotFound();
+			return Ok(result);
 		}
 
 		/// <summary>
@@ -49,16 +45,8 @@ namespace Portfoilo.API.Controllers
 		[HttpPost()]
 		public virtual async Task<IActionResult> Add([FromBody] T entity)
 		{
-			try
-			{
-				var created = await _service.AddAsync(entity);
-				return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
-			}
-			catch (Exception ex)
-			{
-				return BadRequest(new { message = ex.Message });
-			}
-			
+			var created = await _service.AddAsync(entity);
+			return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
 		}
 
 		/// <summary>
@@ -69,21 +57,8 @@ namespace Portfoilo.API.Controllers
 		[HttpPut()]
 		public virtual async Task<IActionResult> Update([FromBody] T entity)
 		{
-			try
-			{
-				var updated = await _service.UpdateAsync(entity);
-
-				if (updated == null)
-					return NotFound("Güncellenecek kayýt bulunamadý.");
-
-				return Ok(updated);
-			}
-			catch (Exception ex)
-			{
-				// Business katmanýndan fýrlattýðýmýz mesajý kullanýcýya gösteriyoruz.
-				// Artýk 500 yerine 400 hatasý ve anlamlý bir mesaj dönecek.
-				return BadRequest(new { message = ex.Message });
-			}
+			var updated = await _service.UpdateAsync(entity);
+			return Ok(updated);
 		}
 
 		/// <summary>
@@ -94,13 +69,8 @@ namespace Portfoilo.API.Controllers
 		[HttpDelete("{id}")]
 		public virtual async Task<IActionResult> Delete(int id)
 		{
-			var result = await _service.DeleteAsync(id);
-			if (result)
-			{
-				return Ok(); // Silindi (200)
-			}
-
-			return NotFound($"{id} numaralý kayýt bulunamadý."); // Yoktu (404)
+			await _service.DeleteAsync(id);
+			return Ok(); // Silindi (200)
 		}
 	}
 }
