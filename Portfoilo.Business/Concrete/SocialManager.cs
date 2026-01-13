@@ -1,6 +1,7 @@
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {
@@ -18,9 +19,12 @@ namespace Portfoilo.Business.Concrete
 			return await _socialRepository.GetByProfileIdAsync(profileId);
 		}
 
-		public async Task<Social?> GetByPlatformNameAsync(int profileId, string platformName)
+		public async Task<Social> GetByPlatformNameAsync(int profileId, string platformName)
 		{
-			return await _socialRepository.GetByPlatformNameAsync(profileId, platformName);
+			var result = await _socialRepository.GetByPlatformNameAsync(profileId, platformName);
+			if (result == null)
+				throw new NotFoundException($"'{platformName}' platformu bulunamadý.");
+			return result;
 		}
 	}
 }

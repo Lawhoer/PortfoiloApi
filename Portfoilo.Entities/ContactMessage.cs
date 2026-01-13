@@ -4,9 +4,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Portfoilo.Entities
 {
-	public class ContactMessage : IEntity , IBelongsToProfile
+	public class ContactMessage : IEntity, IBelongsToProfile
 	{
-		[Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)] // Primary Key with auto-increment
+		[Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
 		public int Id { get; set; }
 
 		[ForeignKey("Profile")]
@@ -14,12 +14,11 @@ namespace Portfoilo.Entities
 		// Navigation Property: Bu ContactMessage hangi Profile'a ait?
 		public Profile? Profile { get; set; }
 
-		public string SenderName { get; set; }
-		public string SenderEmail { get; set; }
-		public string Subject { get; set; }
-		public string MessageBody { get; set; }
+		public string SenderName { get; set; } = string.Empty;
+		public string SenderEmail { get; set; } = string.Empty;
+		public string Subject { get; set; } = string.Empty;
+		public string MessageBody { get; set; } = string.Empty;
 		public DateTime Created_at { get; set; }
 		public bool is_read { get; set; }
-
 	}
 }

@@ -1,6 +1,7 @@
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {
@@ -30,6 +31,9 @@ namespace Portfoilo.Business.Concrete
 
 		public async Task MarkAsReadAsync(int messageId)
 		{
+			var exists = await _contactMessageRepository.AnyEntityAsync<ContactMessage>(messageId);
+			if (!exists)
+				throw new NotFoundException($"{messageId} ID'li mesaj bulunamadý.");
 			await _contactMessageRepository.MarkAsReadAsync(messageId);
 		}
 

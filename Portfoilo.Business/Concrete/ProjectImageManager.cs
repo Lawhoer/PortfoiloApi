@@ -1,6 +1,7 @@
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {

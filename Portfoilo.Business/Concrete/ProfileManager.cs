@@ -1,6 +1,7 @@
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {
@@ -13,39 +14,60 @@ namespace Portfoilo.Business.Concrete
 			_profileRepository = profileRepository;
 		}
 
-		public async Task<Profile?> GetWithAllRelationsAsync(int id)
+		public async Task<Profile> GetWithAllRelationsAsync(int id)
 		{
-			return await _profileRepository.GetWithAllRelationsAsync(id);
+			var result = await _profileRepository.GetWithAllRelationsAsync(id);
+			if (result == null)
+				throw new NotFoundException($"{id} ID'li profil bulunamadý.");
+			return result;
 		}
 
-		public async Task<Profile?> GetWithCareersAsync(int id)
+		public async Task<Profile> GetWithCareersAsync(int id)
 		{
-			return await _profileRepository.GetWithCareersAsync(id);
+			var result = await _profileRepository.GetWithCareersAsync(id);
+			if (result == null)
+				throw new NotFoundException($"{id} ID'li profil bulunamadý.");
+			return result;
 		}
 
-		public async Task<Profile?> GetWithProjectsAsync(int id)
+		public async Task<Profile> GetWithProjectsAsync(int id)
 		{
-			return await _profileRepository.GetWithProjectsAsync(id);
+			var result = await _profileRepository.GetWithProjectsAsync(id);
+			if (result == null)
+				throw new NotFoundException($"{id} ID'li profil bulunamadý.");
+			return result;
 		}
 
-		public async Task<Profile?> GetWithStatsAsync(int id)
+		public async Task<Profile> GetWithStatsAsync(int id)
 		{
-			return await _profileRepository.GetWithStatsAsync(id);
+			var result = await _profileRepository.GetWithStatsAsync(id);
+			if (result == null)
+				throw new NotFoundException($"{id} ID'li profil bulunamadý.");
+			return result;
 		}
 
-		public async Task<Profile?> GetWithPlaylistsAsync(int id)
+		public async Task<Profile> GetWithPlaylistsAsync(int id)
 		{
-			return await _profileRepository.GetWithPlaylistsAsync(id);
+			var result = await _profileRepository.GetWithPlaylistsAsync(id);
+			if (result == null)
+				throw new NotFoundException($"{id} ID'li profil bulunamadý.");
+			return result;
 		}
 
-		public async Task<Profile?> GetWithMessagesAsync(int id)
+		public async Task<Profile> GetWithMessagesAsync(int id)
 		{
-			return await _profileRepository.GetWithMessagesAsync(id);
+			var result = await _profileRepository.GetWithMessagesAsync(id);
+			if (result == null)
+				throw new NotFoundException($"{id} ID'li profil bulunamadý.");
+			return result;
 		}
 
-		public async Task<Profile?> GetWithSocialsAsync(int id)
+		public async Task<Profile> GetWithSocialsAsync(int id)
 		{
-			return await _profileRepository.GetWithSocialsAsync(id);
+			var result = await _profileRepository.GetWithSocialsAsync(id);
+			if (result == null)
+				throw new NotFoundException($"{id} ID'li profil bulunamadý.");
+			return result;
 		}
 	}
 }

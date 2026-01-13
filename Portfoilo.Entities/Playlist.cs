@@ -4,9 +4,9 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Portfoilo.Entities
 {
-	public class Playlist : IEntity , IBelongsToProfile
+	public class Playlist : IEntity, IBelongsToProfile
 	{
-		[Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)] // Primary Key with auto-increment
+		[Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
 		public int Id { get; set; }
 
 		[ForeignKey("Profile")]
@@ -14,10 +14,10 @@ namespace Portfoilo.Entities
 		// Navigation Property: Bu Playlist hangi Profile'a ait?
 		public Profile? Profile { get; set; }
 
-		public string SongTitle { get; set; }
-		public string FileUrl { get; set; }
-		public string Icon { get; set; }
+		public string SongTitle { get; set; } = string.Empty;
+		public string FileUrl { get; set; } = string.Empty;
+		public string Icon { get; set; } = string.Empty;
 		public bool is_active { get; set; }
-		public int DisplayOrder { get; set; } // For ordering multiple career entries
+		public int DisplayOrder { get; set; }
 	}
 }

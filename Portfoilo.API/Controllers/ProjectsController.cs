@@ -42,8 +42,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetWithImages(int id)
 		{
 			var result = await _projectService.GetWithImagesAsync(id);
-			if (result == null)
-				return NotFound();
 			return Ok(result);
 		}
 

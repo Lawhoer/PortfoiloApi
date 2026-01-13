@@ -1,6 +1,7 @@
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {
@@ -23,9 +24,12 @@ namespace Portfoilo.Business.Concrete
 			return await _projectRepository.GetByProfileIdOrderedAsync(profileId);
 		}
 
-		public async Task<Project?> GetWithImagesAsync(int projectId)
+		public async Task<Project> GetWithImagesAsync(int projectId)
 		{
-			return await _projectRepository.GetWithImagesAsync(projectId);
+			var result = await _projectRepository.GetWithImagesAsync(projectId);
+			if (result == null)
+				throw new NotFoundException($"{projectId} ID'li proje bulunamadý.");
+			return result;
 		}
 
 		public async Task<List<Project>> GetRecentProjectsAsync(int profileId, int count)

@@ -1,6 +1,7 @@
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {
@@ -15,6 +16,10 @@ namespace Portfoilo.Business.Concrete
 
 		public async Task ChangePassword(int id, string newPassword)
 		{
+			var exists = await _adminRepository.AnyEntityAsync<Admin>(id);
+			if (!exists)
+				throw new NotFoundException($"{id} ID'li admin bulunamadý.");
+			
 			// hash oluþturma kodu
 			string newPasswordhash = "sdf";
 			await _adminRepository.ChangePassword(id, newPasswordhash);

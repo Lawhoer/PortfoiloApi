@@ -9,9 +9,9 @@ namespace Portfoilo.Entities
 		[Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)] // Primary Key with auto-increment
 		public int Id { get; set; }
 		[Required]
-		public string Username { get; set; }
+		public string Username { get; set; } = string.Empty;
 		[Required]
-		public string Password_hash { get; set; }
+		public string Password_hash { get; set; } = string.Empty;
 
 	}
 }

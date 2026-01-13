@@ -22,8 +22,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetWithAllRelations(int id)
 		{
 			var result = await _profileService.GetWithAllRelationsAsync(id);
-			if (result == null)
-				return NotFound();
 			return Ok(result);
 		}
 
@@ -34,8 +32,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetWithCareers(int id)
 		{
 			var result = await _profileService.GetWithCareersAsync(id);
-			if (result == null)
-				return NotFound();
 			return Ok(result);
 		}
 
@@ -46,8 +42,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetWithProjects(int id)
 		{
 			var result = await _profileService.GetWithProjectsAsync(id);
-			if (result == null)
-				return NotFound();
 			return Ok(result);
 		}
 
@@ -58,8 +52,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetWithStats(int id)
 		{
 			var result = await _profileService.GetWithStatsAsync(id);
-			if (result == null)
-				return NotFound();
 			return Ok(result);
 		}
 
@@ -70,8 +62,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetWithPlaylists(int id)
 		{
 			var result = await _profileService.GetWithPlaylistsAsync(id);
-			if (result == null)
-				return NotFound();
 			return Ok(result);
 		}
 
@@ -82,8 +72,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetWithMessages(int id)
 		{
 			var result = await _profileService.GetWithMessagesAsync(id);
-			if (result == null)
-				return NotFound();
 			return Ok(result);
 		}
 
@@ -94,8 +82,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetWithSocials(int id)
 		{
 			var result = await _profileService.GetWithSocialsAsync(id);
-			if (result == null)
-				return NotFound();
 			return Ok(result);
 		}
 	}

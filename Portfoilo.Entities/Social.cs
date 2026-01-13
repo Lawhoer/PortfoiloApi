@@ -14,9 +14,8 @@ namespace Portfoilo.Entities
 		// Navigation Property: Bu Social hangi Profile'a ait?
 		public Profile? Profile { get; set; }
 
-		public string PlatformName { get; set; }
-		public string Url { get; set; }
-		public string Icon { get; set; }
-
+		public string PlatformName { get; set; } = string.Empty;
+		public string Url { get; set; } = string.Empty;
+		public string Icon { get; set; } = string.Empty;
 	}
 }

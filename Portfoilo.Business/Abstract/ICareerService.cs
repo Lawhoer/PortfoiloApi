@@ -6,6 +6,6 @@ namespace Portfoilo.Business.Abstract
 	{
 		Task<List<Career>> GetByProfileIdAsync(int profileId);
 		Task<List<Career>> GetByProfileIdOrderedAsync(int profileId);
-		Task<Career?> GetCurrentJobAsync(int profileId);
+		Task<Career> GetCurrentJobAsync(int profileId);
 	}
 }

@@ -1,6 +1,7 @@
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {
@@ -23,9 +24,12 @@ namespace Portfoilo.Business.Concrete
 			return await _careerRepository.GetByProfileIdOrderedAsync(profileId);
 		}
 
-		public async Task<Career?> GetCurrentJobAsync(int profileId)
+		public async Task<Career> GetCurrentJobAsync(int profileId)
 		{
-			return await _careerRepository.GetCurrentJobAsync(profileId);
+			var result = await _careerRepository.GetCurrentJobAsync(profileId);
+			if (result == null)
+				throw new NotFoundException($"{profileId} ID'li profil için mevcut iþ bulunamadý.");
+			return result;
 		}
 	}
 }

@@ -53,10 +53,10 @@ namespace Portfoilo.DataAccess.Contrete
 			return entity;
 		}
 
-		public virtual async Task<bool> AnyEntityAsync<T>(int id) where T : class, IEntity
+		public virtual async Task<bool> AnyEntityAsync<TEntity>(int id) where TEntity : class, IEntity
 		{
 			// Bu satır sihirli satırdır: T ne olursa olsun, T tablosuna gider!
-			return await _context.Set<T>().AnyAsync(x => x.Id == id);
+			return await _context.Set<TEntity>().AnyAsync(x => x.Id == id);
 		}
 	}
 }

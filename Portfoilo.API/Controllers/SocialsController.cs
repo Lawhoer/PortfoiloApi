@@ -32,8 +32,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetByPlatformName(int profileId, string platformName)
 		{
 			var result = await _socialService.GetByPlatformNameAsync(profileId, platformName);
-			if (result == null)
-				return NotFound($"'{platformName}' platformu bulunamadý.");
 			return Ok(result);
 		}
 	}

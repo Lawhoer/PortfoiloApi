@@ -24,12 +24,8 @@ namespace Portfoilo.API.Controllers
 		[HttpPut("{id}/ChangePassword")]
 		public async Task<IActionResult> ChangePassword(int id, [FromBody] string newPassword)
 		{
-			if (await _adminService.GetByIdAsync(id) != null)
-			{
-				await _adminService.ChangePassword(id, newPassword);
-				return Ok(); // 200 OK
-			}
-			return NotFound(); // 404 Not Found
+			await _adminService.ChangePassword(id, newPassword);
+			return Ok();
 		}
 	}
 }

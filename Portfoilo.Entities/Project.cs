@@ -15,13 +15,13 @@ namespace Portfoilo.Entities
 		// Navigation Property: Bu Career hangi Profile'a ait?
 		public Profile? Profile { get; set; }
 
-		public string Title { get; set; }
-		public string Description { get; set; }
-		public string ProjectUrl { get; set; }
-		public string Created_at { get; set; }
+		public string Title { get; set; } = string.Empty;
+		public string Description { get; set; } = string.Empty;
+		public string ProjectUrl { get; set; } = string.Empty;
+		public string Created_at { get; set; } = string.Empty;
 		public int DisplayOrder { get; set; } // For ordering multiple career entries
 
-		public ICollection<ProjectImage> ProjectImages { get; set; }
+		public ICollection<ProjectImage> ProjectImages { get; set; } = new List<ProjectImage>();
 
 	}
 }

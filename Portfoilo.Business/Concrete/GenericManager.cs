@@ -1,6 +1,5 @@
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
-using Portfoilo.DataAccess.Contrete;
 using Portfoilo.Entities;
 using Portfoilo.Entities.Abstract;
 using Portfoilo.Entities.Exceptions;

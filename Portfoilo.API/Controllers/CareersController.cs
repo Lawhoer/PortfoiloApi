@@ -42,8 +42,6 @@ namespace Portfoilo.API.Controllers
 		public async Task<IActionResult> GetCurrentJob(int profileId)
 		{
 			var result = await _careerService.GetCurrentJobAsync(profileId);
-			if (result == null)
-				return NotFound("Mevcut iþ bulunamadý.");
 			return Ok(result);
 		}
 	}

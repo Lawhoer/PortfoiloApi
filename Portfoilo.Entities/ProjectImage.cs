@@ -4,18 +4,18 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Portfoilo.Entities
 {
-	public class ProjectImage : IEntity , IBelongsToProject
+	public class ProjectImage : IEntity, IBelongsToProject
 	{
-		[Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)] // Primary Key with auto-increment
+		[Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
 		public int Id { get; set; }
 
 		[ForeignKey("Project")]
 		public int ProjectID { get; set; }
 		// Navigation Property: Bu Image hangi Project'e ait?
 		public Project? Project { get; set; }
-		public string ImageAltText { get; set; }
-		public int DisplayOrder { get; set; }
 
-		public string ImageUrl { get; set; }
+		public string ImageAltText { get; set; } = string.Empty;
+		public int DisplayOrder { get; set; }
+		public string ImageUrl { get; set; } = string.Empty;
 	}
 }

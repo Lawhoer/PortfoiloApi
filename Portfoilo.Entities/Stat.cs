@@ -14,8 +14,8 @@ namespace Portfoilo.Entities
 		// Navigation Property: Bu Career hangi Profile'a ait?
 		public Profile? Profile { get; set; }
 
-		public string Title { get; set; }
-		public string Value { get; set; }
+		public string Title { get; set; } = string.Empty;
+		public string Value { get; set; } = string.Empty;
 		public int DisplayOrder { get; set; } // For ordering multiple career entries
 	}
 }
