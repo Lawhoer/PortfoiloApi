@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.API.Controllers
 {
 	[Route("api/[controller]")]
 	[ApiController]
-	public class PlaylistsController : GenericController<Playlist>
+	public class PlaylistsController : GenericController<PlaylistDTO, PlaylistCreateDTO, PlaylistUpdateDTO>
 	{
 		private readonly IPlaylistService _playlistService;
 

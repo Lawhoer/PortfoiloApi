@@ -1,13 +1,13 @@
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.Business.Abstract
 {
-	public interface IContactMessageService : IGenericService<ContactMessage>
+	public interface IContactMessageService : IGenericService<ContactMessageDTO, ContactMessageCreateDTO, ContactMessageUpdateDTO>
 	{
-		Task<List<ContactMessage>> GetByProfileIdAsync(int profileId);
-		Task<List<ContactMessage>> GetUnreadMessagesAsync(int profileId);
+		Task<List<ContactMessageDTO>> GetByProfileIdAsync(int profileId);
+		Task<List<ContactMessageDTO>> GetUnreadMessagesAsync(int profileId);
 		Task<int> GetUnreadCountAsync(int profileId);
 		Task MarkAsReadAsync(int messageId);
-		Task<List<ContactMessage>> GetRecentMessagesAsync(int profileId, int count);
+		Task<List<ContactMessageDTO>> GetRecentMessagesAsync(int profileId, int count);
 	}
 }

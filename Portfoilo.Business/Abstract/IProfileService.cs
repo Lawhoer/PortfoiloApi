@@ -1,15 +1,15 @@
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.Business.Abstract
 {
-	public interface IProfileService : IGenericService<Profile>
+	public interface IProfileService : IGenericService<ProfileDTO, ProfileCreateDTO, ProfileUpdateDTO>
 	{
-		Task<Profile> GetWithAllRelationsAsync(int id);
-		Task<Profile> GetWithCareersAsync(int id);
-		Task<Profile> GetWithProjectsAsync(int id);
-		Task<Profile> GetWithStatsAsync(int id);
-		Task<Profile> GetWithPlaylistsAsync(int id);
-		Task<Profile> GetWithMessagesAsync(int id);
-		Task<Profile> GetWithSocialsAsync(int id);
+		Task<ProfileFullDTO> GetWithAllRelationsAsync(int id);
+		Task<ProfileDTO> GetWithCareersAsync(int id);
+		Task<ProfileDTO> GetWithProjectsAsync(int id);
+		Task<ProfileDTO> GetWithStatsAsync(int id);
+		Task<ProfileDTO> GetWithPlaylistsAsync(int id);
+		Task<ProfileDTO> GetWithMessagesAsync(int id);
+		Task<ProfileDTO> GetWithSocialsAsync(int id);
 	}
 }

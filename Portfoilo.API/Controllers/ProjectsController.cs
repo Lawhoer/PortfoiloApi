@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.API.Controllers
 {
 	[Route("api/[controller]")]
 	[ApiController]
-	public class ProjectsController : GenericController<Project>
+	public class ProjectsController : GenericController<ProjectDTO, ProjectCreateDTO, ProjectUpdateDTO>
 	{
 		private readonly IProjectService _projectService;
 

@@ -11,5 +11,6 @@ namespace Portfoilo.DataAccess.Abstract
 	{
 		Task ChangePassword(int id, string newPasswordHash);
 		Task<bool> ValidateCredentials(string username, string passwordHash);
+		Task<Admin?> GetByUsernameAsync(string username);
 	}
 }

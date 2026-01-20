@@ -29,5 +29,10 @@ namespace Portfoilo.DataAccess.Contrete
 		{
             return await _context.Admins.AnyAsync(a => a.Username == username && a.Password_hash == passwordHash);
 		}
+
+		public async Task<Admin?> GetByUsernameAsync(string username)
+		{
+			return await _context.Admins.FirstOrDefaultAsync(a => a.Username == username);
+		}
 	}
 }

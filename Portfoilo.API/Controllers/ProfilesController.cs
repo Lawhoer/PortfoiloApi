@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.API.Controllers
 {
 	[Route("api/[controller]")]
 	[ApiController]
-	public class ProfilesController : GenericController<Profile>
+	public class ProfilesController : GenericController<ProfileDTO, ProfileCreateDTO, ProfileUpdateDTO>
 	{
 		private readonly IProfileService _profileService;
 

@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Portfoilo.API.Middlewares;
 using Portfoilo.Business.Abstract;
 using Portfoilo.Business.Concrete;
+using Portfoilo.Business.Mapping;
 using Portfoilo.DataAccess;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.DataAccess.Contrete;
@@ -16,6 +17,9 @@ builder.Services.AddControllers();
 // ConnectionString ismini appsettings.json dosyanla ayný yapmalýsýn.
 builder.Services.AddDbContext<PortfoiloDbContext>(options =>
 	options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// AutoMapper Kaydý
+builder.Services.AddAutoMapper(typeof(MappingProfile));
 
 // 2. DataAccess Katmaný Kaydý
 // Birisi IAdminRepository istediðinde ona AdminRepository nesnesi ver.

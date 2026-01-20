@@ -1,11 +1,11 @@
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.Business.Abstract
 {
-	public interface IPlaylistService : IGenericService<Playlist>
+	public interface IPlaylistService : IGenericService<PlaylistDTO, PlaylistCreateDTO, PlaylistUpdateDTO>
 	{
-		Task<List<Playlist>> GetByProfileIdAsync(int profileId);
-		Task<List<Playlist>> GetActiveByProfileIdAsync(int profileId);
-		Task<List<Playlist>> GetByProfileIdOrderedAsync(int profileId);
+		Task<List<PlaylistDTO>> GetByProfileIdAsync(int profileId);
+		Task<List<PlaylistDTO>> GetActiveByProfileIdAsync(int profileId);
+		Task<List<PlaylistDTO>> GetByProfileIdOrderedAsync(int profileId);
 	}
 }

@@ -1,10 +1,10 @@
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.Business.Abstract
 {
-	public interface ISocialService : IGenericService<Social>
+	public interface ISocialService : IGenericService<SocialDTO, SocialCreateDTO, SocialUpdateDTO>
 	{
-		Task<List<Social>> GetByProfileIdAsync(int profileId);
-		Task<Social> GetByPlatformNameAsync(int profileId, string platformName);
+		Task<List<SocialDTO>> GetByProfileIdAsync(int profileId);
+		Task<SocialDTO?> GetByPlatformNameAsync(int profileId, string platformName);
 	}
 }

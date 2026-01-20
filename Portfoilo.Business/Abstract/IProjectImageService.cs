@@ -1,11 +1,11 @@
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.Business.Abstract
 {
-	public interface IProjectImageService : IGenericService<ProjectImage>
+	public interface IProjectImageService : IGenericService<ProjectImageDTO, ProjectImageCreateDTO, ProjectImageUpdateDTO>
 	{
-		Task<List<ProjectImage>> GetByProjectIdAsync(int projectId);
-		Task<List<ProjectImage>> GetByProjectIdOrderedAsync(int projectId);
+		Task<List<ProjectImageDTO>> GetByProjectIdAsync(int projectId);
+		Task<List<ProjectImageDTO>> GetByProjectIdOrderedAsync(int projectId);
 		Task DeleteByProjectIdAsync(int projectId);
 	}
 }

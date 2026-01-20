@@ -1,27 +1,31 @@
+using AutoMapper;
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {
-	public class ContactMessageManager : GenericManager<ContactMessage>, IContactMessageService
+	public class ContactMessageManager : GenericManager<ContactMessage, ContactMessageDTO, ContactMessageCreateDTO, ContactMessageUpdateDTO>, IContactMessageService
 	{
 		private readonly IContactMessageRepository _contactMessageRepository;
 
-		public ContactMessageManager(IContactMessageRepository contactMessageRepository) : base(contactMessageRepository)
+		public ContactMessageManager(IContactMessageRepository contactMessageRepository, IMapper mapper) : base(contactMessageRepository, mapper)
 		{
 			_contactMessageRepository = contactMessageRepository;
 		}
 
-		public async Task<List<ContactMessage>> GetByProfileIdAsync(int profileId)
+		public async Task<List<ContactMessageDTO>> GetByProfileIdAsync(int profileId)
 		{
-			return await _contactMessageRepository.GetByProfileIdAsync(profileId);
+			var entities = await _contactMessageRepository.GetByProfileIdAsync(profileId);
+			return _mapper.Map<List<ContactMessageDTO>>(entities);
 		}
 
-		public async Task<List<ContactMessage>> GetUnreadMessagesAsync(int profileId)
+		public async Task<List<ContactMessageDTO>> GetUnreadMessagesAsync(int profileId)
 		{
-			return await _contactMessageRepository.GetUnreadMessagesAsync(profileId);
+			var entities = await _contactMessageRepository.GetUnreadMessagesAsync(profileId);
+			return _mapper.Map<List<ContactMessageDTO>>(entities);
 		}
 
 		public async Task<int> GetUnreadCountAsync(int profileId)
@@ -37,9 +41,10 @@ namespace Portfoilo.Business.Concrete
 			await _contactMessageRepository.MarkAsReadAsync(messageId);
 		}
 
-		public async Task<List<ContactMessage>> GetRecentMessagesAsync(int profileId, int count)
+		public async Task<List<ContactMessageDTO>> GetRecentMessagesAsync(int profileId, int count)
 		{
-			return await _contactMessageRepository.GetRecentMessagesAsync(profileId, count);
+			var entities = await _contactMessageRepository.GetRecentMessagesAsync(profileId, count);
+			return _mapper.Map<List<ContactMessageDTO>>(entities);
 		}
 	}
 }

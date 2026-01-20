@@ -1,27 +1,30 @@
+using AutoMapper;
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
-using Portfoilo.Entities.Exceptions;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.Business.Concrete
 {
-	public class ProjectImageManager : GenericManager<ProjectImage>, IProjectImageService
+	public class ProjectImageManager : GenericManager<ProjectImage, ProjectImageDTO, ProjectImageCreateDTO, ProjectImageUpdateDTO>, IProjectImageService
 	{
 		private readonly IProjectImageRepository _projectImageRepository;
 
-		public ProjectImageManager(IProjectImageRepository projectImageRepository) : base(projectImageRepository)
+		public ProjectImageManager(IProjectImageRepository projectImageRepository, IMapper mapper) : base(projectImageRepository, mapper)
 		{
 			_projectImageRepository = projectImageRepository;
 		}
 
-		public async Task<List<ProjectImage>> GetByProjectIdAsync(int projectId)
+		public async Task<List<ProjectImageDTO>> GetByProjectIdAsync(int projectId)
 		{
-			return await _projectImageRepository.GetByProjectIdAsync(projectId);
+			var entities = await _projectImageRepository.GetByProjectIdAsync(projectId);
+			return _mapper.Map<List<ProjectImageDTO>>(entities);
 		}
 
-		public async Task<List<ProjectImage>> GetByProjectIdOrderedAsync(int projectId)
+		public async Task<List<ProjectImageDTO>> GetByProjectIdOrderedAsync(int projectId)
 		{
-			return await _projectImageRepository.GetByProjectIdOrderedAsync(projectId);
+			var entities = await _projectImageRepository.GetByProjectIdOrderedAsync(projectId);
+			return _mapper.Map<List<ProjectImageDTO>>(entities);
 		}
 
 		public async Task DeleteByProjectIdAsync(int projectId)

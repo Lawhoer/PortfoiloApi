@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.API.Controllers
 {
 	[Route("api/[controller]")]
 	[ApiController]
-	public class StatsController : GenericController<Stat>
+	public class StatsController : GenericController<StatDTO, StatCreateDTO, StatUpdateDTO>
 	{
 		private readonly IStatService _statService;
 

@@ -1,10 +1,10 @@
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.Business.Abstract
 {
-	public interface IStatService : IGenericService<Stat>
+	public interface IStatService : IGenericService<StatDTO, StatCreateDTO, StatUpdateDTO>
 	{
-		Task<List<Stat>> GetByProfileIdAsync(int profileId);
-		Task<List<Stat>> GetByProfileIdOrderedAsync(int profileId);
+		Task<List<StatDTO>> GetByProfileIdAsync(int profileId);
+		Task<List<StatDTO>> GetByProfileIdOrderedAsync(int profileId);
 	}
 }

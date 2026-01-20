@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.API.Controllers
 {
 	[Route("api/[controller]")]
 	[ApiController]
-	public class ContactMessagesController : GenericController<ContactMessage>
+	public class ContactMessagesController : GenericController<ContactMessageDTO, ContactMessageCreateDTO, ContactMessageUpdateDTO>
 	{
 		private readonly IContactMessageService _contactMessageService;
 

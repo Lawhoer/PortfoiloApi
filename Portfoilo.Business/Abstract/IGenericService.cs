@@ -2,12 +2,15 @@ using Portfoilo.Entities.Abstract;
 
 namespace Portfoilo.Business.Abstract
 {
-	public interface IGenericService<T> where T : class, IEntity
+	public interface IGenericService<TDto, TCreateDto, TUpdateDto>
+		where TDto : class
+		where TCreateDto : class
+		where TUpdateDto : class
 	{
-		Task<T> AddAsync(T entity);
-		Task<T> UpdateAsync(T entity);  // null dönebilir (kayýt yoksa)
-		Task DeleteAsync(int id);  // bool döner (baþarýlý/baþarýsýz)
-		Task<List<T>> GetAllAsync();
-		Task<T> GetByIdAsync(int id);
+		Task<List<TDto>> GetAllAsync();
+		Task<TDto> GetByIdAsync(int id);
+		Task<TDto> AddAsync(TCreateDto createDto);
+		Task<TDto> UpdateAsync(int id, TUpdateDto updateDto);
+		Task DeleteAsync(int id);
 	}
 }

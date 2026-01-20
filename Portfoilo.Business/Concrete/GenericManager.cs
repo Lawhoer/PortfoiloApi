@@ -1,3 +1,4 @@
+using AutoMapper;
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
@@ -6,42 +7,53 @@ using Portfoilo.Entities.Exceptions;
 
 namespace Portfoilo.Business.Concrete
 {
-	public class GenericManager<T> : IGenericService<T> where T : class, IEntity
+	public class GenericManager<TEntity, TDto, TCreateDto, TUpdateDto> : IGenericService<TDto, TCreateDto, TUpdateDto>
+		where TEntity : class, IEntity
+		where TDto : class
+		where TCreateDto : class
+		where TUpdateDto : class
 	{
-		private readonly IGenericRepository<T> _repository;
+		protected readonly IGenericRepository<TEntity> _repository;
+		protected readonly IMapper _mapper;
 
-		public GenericManager(IGenericRepository<T> repository)
+		public GenericManager(IGenericRepository<TEntity> repository, IMapper mapper)
 		{
 			_repository = repository;
+			_mapper = mapper;
 		}
 
-		public virtual async Task<T> AddAsync(T entity)
+		public virtual async Task<TDto> AddAsync(TCreateDto createDto)
 		{
-			if(entity.Id != 0)
-			{
-				throw new BusinessException("Yeni kayýt oluþtururken ID gönderemezsiniz!");
-			}
+			// DTO -> Entity
+			var entity = _mapper.Map<TEntity>(createDto);
 
 			// FK Kontrollerini merkezi metoda gönderiyoruz
 			await CheckForeignKeys(entity);
 
-			return await _repository.AddAsync(entity);
+			var created = await _repository.AddAsync(entity);
+
+			// Entity -> DTO
+			return _mapper.Map<TDto>(created);
 		}
 
-		public virtual async Task<T> UpdateAsync(T entity)
+		public virtual async Task<TDto> UpdateAsync(int id, TUpdateDto updateDto)
 		{
-			if (entity.Id <= 0)
-				throw new BusinessException("Güncelleme iþlemi için geçerli bir ID gereklidir!");
-
-			// 1. Ýþ kuralý: Güncellenmek istenen kayýt veritabanýnda var mý? (Senin mevcut kodun)
-			var exists = await _repository.AnyEntityAsync<T>(entity.Id);
+			// Kayýt var mý kontrol et
+			var exists = await _repository.AnyEntityAsync<TEntity>(id);
 			if (!exists)
-				throw new NotFoundException($"{entity.Id} ID'li kayýt bulunamadý.");
+				throw new NotFoundException($"{id} ID'li kayýt bulunamadý.");
+
+			// DTO -> Entity
+			var entity = _mapper.Map<TEntity>(updateDto);
+			entity.Id = id; // ID'yi garantiye al
 
 			// FK Kontrollerini merkezi metoda gönderiyoruz
 			await CheckForeignKeys(entity);
 
-			return await _repository.UpdateAsync(entity);
+			var updated = await _repository.UpdateAsync(entity);
+
+			// Entity -> DTO
+			return _mapper.Map<TDto>(updated);
 		}
 
 		public virtual async Task DeleteAsync(int id)
@@ -54,29 +66,30 @@ namespace Portfoilo.Business.Concrete
 			await _repository.DeleteAsync(existing);
 		}
 
-		public virtual async Task<List<T>> GetAllAsync()
+		public virtual async Task<List<TDto>> GetAllAsync()
 		{
-			return await _repository.GetAllAsync();
+			var entities = await _repository.GetAllAsync();
+			return _mapper.Map<List<TDto>>(entities);
 		}
 
-		public virtual async Task<T> GetByIdAsync(int id)
+		public virtual async Task<TDto> GetByIdAsync(int id)
 		{
-			var result = await _repository.GetByIdAsync(id);
-			if (result == null)
+			var entity = await _repository.GetByIdAsync(id);
+			if (entity == null)
 			{
 				throw new NotFoundException($"{id} ID'li kayýt bulunamadý.");
 			}
-			return result;
+			return _mapper.Map<TDto>(entity);
 		}
 
 
 		// --- YARDIMCI METOT (Kod Tekrarýný Önler) ---
-		private async Task CheckForeignKeys(T entity)
+		protected virtual async Task CheckForeignKeys(TEntity entity)
 		{
 			// Profile Kontrolü
 			if (entity is IBelongsToProfile profileEntity)
 			{
-				var exists = await _repository.AnyEntityAsync<Profile>(profileEntity.ProfileID);
+				var exists = await _repository.AnyEntityAsync<Entities.Profile>(profileEntity.ProfileID);
 				if (!exists)
 					throw new NotFoundException($"{profileEntity.ProfileID} ID'li Profil bulunamadý!");
 			}
@@ -84,7 +97,7 @@ namespace Portfoilo.Business.Concrete
 			// Project Kontrolü
 			if (entity is IBelongsToProject projectEntity)
 			{
-				var exists = await _repository.AnyEntityAsync<Project>(projectEntity.ProjectID);
+				var exists = await _repository.AnyEntityAsync<Entities.Project>(projectEntity.ProjectID);
 				if (!exists)
 					throw new NotFoundException($"{projectEntity.ProjectID} ID'li Proje bulunamadý!");
 			}

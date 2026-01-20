@@ -1,31 +1,36 @@
+using AutoMapper;
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.Business.Concrete
 {
-	public class PlaylistManager : GenericManager<Playlist>, IPlaylistService
+	public class PlaylistManager : GenericManager<Playlist, PlaylistDTO, PlaylistCreateDTO, PlaylistUpdateDTO>, IPlaylistService
 	{
 		private readonly IPlaylistRepository _playlistRepository;
 
-		public PlaylistManager(IPlaylistRepository playlistRepository) : base(playlistRepository)
+		public PlaylistManager(IPlaylistRepository playlistRepository, IMapper mapper) : base(playlistRepository, mapper)
 		{
 			_playlistRepository = playlistRepository;
 		}
 
-		public async Task<List<Playlist>> GetByProfileIdAsync(int profileId)
+		public async Task<List<PlaylistDTO>> GetByProfileIdAsync(int profileId)
 		{
-			return await _playlistRepository.GetByProfileIdAsync(profileId);
+			var entities = await _playlistRepository.GetByProfileIdAsync(profileId);
+			return _mapper.Map<List<PlaylistDTO>>(entities);
 		}
 
-		public async Task<List<Playlist>> GetActiveByProfileIdAsync(int profileId)
+		public async Task<List<PlaylistDTO>> GetActiveByProfileIdAsync(int profileId)
 		{
-			return await _playlistRepository.GetActiveByProfileIdAsync(profileId);
+			var entities = await _playlistRepository.GetActiveByProfileIdAsync(profileId);
+			return _mapper.Map<List<PlaylistDTO>>(entities);
 		}
 
-		public async Task<List<Playlist>> GetByProfileIdOrderedAsync(int profileId)
+		public async Task<List<PlaylistDTO>> GetByProfileIdOrderedAsync(int profileId)
 		{
-			return await _playlistRepository.GetByProfileIdOrderedAsync(profileId);
+			var entities = await _playlistRepository.GetByProfileIdOrderedAsync(profileId);
+			return _mapper.Map<List<PlaylistDTO>>(entities);
 		}
 	}
 }

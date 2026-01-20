@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
-using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.API.Controllers
 {
 	[Route("api/[controller]")]
 	[ApiController]
-	public class SocialsController : GenericController<Social>
+	public class SocialsController : GenericController<SocialDTO, SocialCreateDTO, SocialUpdateDTO>
 	{
 		private readonly ISocialService _socialService;
 
