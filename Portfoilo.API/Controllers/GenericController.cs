@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
 
@@ -9,18 +10,19 @@ namespace Portfoilo.API.Controllers
 		where TCreateDto : class
 		where TUpdateDto : class
 	{
-		private readonly IGenericService<TDto, TCreateDto, TUpdateDto> _service;
+		protected readonly IGenericService<TDto, TCreateDto, TUpdateDto> _service;
 
 		public GenericController(IGenericService<TDto, TCreateDto, TUpdateDto> service)
 		{
 			_service = service;
 		}
 
+		// ========== OKUMA ÝÞLEMLERÝ (Herkese Açýk) ==========
+
 		/// <summary>
 		/// Get all entities
 		/// </summary>
-		/// <returns></returns>
-		[HttpGet()]
+		[HttpGet]
 		public virtual async Task<IActionResult> GetAll()
 		{
 			var result = await _service.GetAllAsync();
@@ -30,8 +32,6 @@ namespace Portfoilo.API.Controllers
 		/// <summary>
 		/// Get entity by ID
 		/// </summary>
-		/// <param name="id"></param>
-		/// <returns></returns>
 		[HttpGet("{id}")]
 		public virtual async Task<IActionResult> GetById(int id)
 		{
@@ -39,12 +39,13 @@ namespace Portfoilo.API.Controllers
 			return Ok(result);
 		}
 
+		// ========== YAZMA ÝÞLEMLERÝ (Korumalý) ==========
+
 		/// <summary>
-		/// Add a new entity
+		/// Add a new entity (Requires authentication)
 		/// </summary>
-		/// <param name="createDto"></param>
-		/// <returns></returns>
-		[HttpPost()]
+		[HttpPost]
+		[Authorize]
 		public virtual async Task<IActionResult> Add([FromBody] TCreateDto createDto)
 		{
 			var created = await _service.AddAsync(createDto);
@@ -52,12 +53,10 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Update an existing entity
+		/// Update an existing entity (Requires authentication)
 		/// </summary>
-		/// <param name="id"></param>
-		/// <param name="updateDto"></param>
-		/// <returns></returns>
 		[HttpPut("{id}")]
+		[Authorize]
 		public virtual async Task<IActionResult> Update(int id, [FromBody] TUpdateDto updateDto)
 		{
 			var updated = await _service.UpdateAsync(id, updateDto);
@@ -65,11 +64,10 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Delete an entity by ID
+		/// Delete an entity by ID (Requires authentication)
 		/// </summary>
-		/// <param name="id"></param>
-		/// <returns></returns>
 		[HttpDelete("{id}")]
+		[Authorize]
 		public virtual async Task<IActionResult> Delete(int id)
 		{
 			await _service.DeleteAsync(id);

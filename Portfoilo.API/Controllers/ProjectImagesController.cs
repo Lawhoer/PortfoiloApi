@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
 using Portfoilo.Entities.DTOs;
@@ -14,6 +15,8 @@ namespace Portfoilo.API.Controllers
 		{
 			_projectImageService = projectImageService;
 		}
+
+		// ========== OKUMA ÝÞLEMLERÝ (Herkese Açýk) ==========
 
 		/// <summary>
 		/// Get images by project ID
@@ -36,13 +39,14 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Delete all images by project ID
+		/// Delete all images by project ID (Admin only)
 		/// </summary>
 		[HttpDelete("ByProject/{projectId}")]
+		[Authorize]
 		public async Task<IActionResult> DeleteByProjectId(int projectId)
 		{
 			await _projectImageService.DeleteByProjectIdAsync(projectId);
-			return Ok();
+			return Ok(new { Message = "Proje görselleri silindi." });
 		}
 	}
 }

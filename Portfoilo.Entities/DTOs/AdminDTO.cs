@@ -28,4 +28,14 @@ namespace Portfoilo.Entities.DTOs
 		public string CurrentPassword { get; set; } = string.Empty;
 		public string NewPassword { get; set; } = string.Empty;
 	}
+
+	/// <summary>
+	/// Login iþlemi sonucunda dönen response
+	/// </summary>
+	public class LoginResponseDTO
+	{
+		public string Token { get; set; } = string.Empty;
+		public DateTime ExpiresAt { get; set; }
+		public AdminDTO Admin { get; set; } = null!;
+	}
 }

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
 using Portfoilo.Entities.DTOs;
@@ -16,9 +17,12 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Get messages by profile ID
+
+		/// <summary>
+		/// Get messages by profile ID (Admin only)
 		/// </summary>
 		[HttpGet("ByProfile/{profileId}")]
+		[Authorize]
 		public async Task<IActionResult> GetByProfileId(int profileId)
 		{
 			var result = await _contactMessageService.GetByProfileIdAsync(profileId);
@@ -26,9 +30,10 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Get unread messages by profile ID
+		/// Get unread messages by profile ID (Admin only)
 		/// </summary>
 		[HttpGet("ByProfile/{profileId}/Unread")]
+		[Authorize]
 		public async Task<IActionResult> GetUnreadMessages(int profileId)
 		{
 			var result = await _contactMessageService.GetUnreadMessagesAsync(profileId);
@@ -36,9 +41,10 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Get unread message count by profile ID
+		/// Get unread message count by profile ID (Admin only)
 		/// </summary>
 		[HttpGet("ByProfile/{profileId}/UnreadCount")]
+		[Authorize]
 		public async Task<IActionResult> GetUnreadCount(int profileId)
 		{
 			var result = await _contactMessageService.GetUnreadCountAsync(profileId);
@@ -46,19 +52,21 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Mark message as read
+		/// Mark message as read (Admin only)
 		/// </summary>
 		[HttpPut("{id}/MarkAsRead")]
+		[Authorize]
 		public async Task<IActionResult> MarkAsRead(int id)
 		{
 			await _contactMessageService.MarkAsReadAsync(id);
-			return Ok();
+			return Ok(new { Message = "Mesaj okundu olarak iþaretlendi." });
 		}
 
 		/// <summary>
-		/// Get recent messages by profile ID
+		/// Get recent messages by profile ID (Admin only)
 		/// </summary>
 		[HttpGet("ByProfile/{profileId}/Recent/{count}")]
+		[Authorize]
 		public async Task<IActionResult> GetRecentMessages(int profileId, int count)
 		{
 			var result = await _contactMessageService.GetRecentMessagesAsync(profileId, count);

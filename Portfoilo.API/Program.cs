@@ -1,5 +1,6 @@
 // Uygulamanýn temelini atar. Ayarlar (appsettings.json), loglama ve çevre deðiþkenlerini yükler.
 using Microsoft.EntityFrameworkCore;
+using Portfoilo.API.Extensions;
 using Portfoilo.API.Middlewares;
 using Portfoilo.Business.Abstract;
 using Portfoilo.Business.Concrete;
@@ -18,11 +19,14 @@ builder.Services.AddControllers();
 builder.Services.AddDbContext<PortfoiloDbContext>(options =>
 	options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// AutoMapper Kaydý
+// 2. JWT Authentication (Extension Method)
+builder.Services.AddJwtAuthentication(builder.Configuration);
+builder.Services.AddScoped<IJwtService, JwtManager>();
+
+// 3. AutoMapper Kaydý
 builder.Services.AddAutoMapper(typeof(MappingProfile));
 
-// 2. DataAccess Katmaný Kaydý
-// Birisi IAdminRepository istediðinde ona AdminRepository nesnesi ver.
+// 4. DataAccess Katmaný Kaydý
 builder.Services.AddScoped<IAdminRepository, AdminRepository>();
 builder.Services.AddScoped<IProfileRepository, ProfileRepository>();
 builder.Services.AddScoped<ICareerRepository, CareerRepository>();
@@ -33,8 +37,7 @@ builder.Services.AddScoped<ISocialRepository, SocialRepository>();
 builder.Services.AddScoped<IPlaylistRepository, PlaylistRepository>();
 builder.Services.AddScoped<IContactMessageRepository, ContactMessageRepository>();
 
-// 3. Business Katmaný Kaydý
-// Birisi IAdminService istediðinde ona AdminManager nesnesi ver.
+// 5. Business Katmaný Kaydý
 builder.Services.AddScoped<IAdminService, AdminManager>();
 builder.Services.AddScoped<IProfileService, ProfileManager>();
 builder.Services.AddScoped<ICareerService, CareerManager>();
@@ -46,6 +49,8 @@ builder.Services.AddScoped<IPlaylistService, PlaylistManager>();
 builder.Services.AddScoped<IContactMessageService, ContactMessageManager>();
 
 
+
+// 6. OpenAPI/Swagger
 builder.Services.AddOpenApiDocument(options =>
 {
 	options.PostProcess = document =>
@@ -56,27 +61,19 @@ builder.Services.AddOpenApiDocument(options =>
 	};
 });
 
-
-/*
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-*/
-
-// Bu satýrdan sonra artýk uygulamanýn yapýsýný inþa eder. Bundan sonra isteklerin (Request) hangi duraklardan geçebileceðini belirleriz.
 var app = builder.Build();
 
+// Middleware Pipeline
 app.UseMiddleware<ExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
-	// Bu satýrlar Swagger arayüzünün görünmesini saðlar
-	app.UseOpenApi();    // OpenAPI dökümanýný (json) oluþturur
-	app.UseSwaggerUi();  // Swagger arayüzünü (UI) oluþturur
+	app.UseOpenApi();
+	app.UseSwaggerUi();
 }
 
-
-// app.UseAuthorization();
+// JWT Authentication Middleware (Extension Method)
+app.UseJwtAuthentication();
 
 app.MapControllers();
 

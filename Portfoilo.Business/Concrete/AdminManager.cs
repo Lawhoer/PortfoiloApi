@@ -1,37 +1,92 @@
 using AutoMapper;
+using Microsoft.Extensions.Options;
 using Portfoilo.Business.Abstract;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
 using Portfoilo.Entities.DTOs;
 using Portfoilo.Entities.Exceptions;
+using Portfoilo.Entities.Settings;
 
 namespace Portfoilo.Business.Concrete
 {
 	public class AdminManager : GenericManager<Admin, AdminDTO, AdminCreateDTO, AdminUpdateDTO>, IAdminService
 	{
 		private readonly IAdminRepository _adminRepository;
+		private readonly IJwtService _jwtService;
+		private readonly JwtSettings _jwtSettings;
 
-		public AdminManager(IAdminRepository adminRepository, IMapper mapper) : base(adminRepository, mapper)
+		public AdminManager(
+			IAdminRepository adminRepository,
+			IMapper mapper,
+			IJwtService jwtService,
+			IOptions<JwtSettings> jwtSettings) : base(adminRepository, mapper)
 		{
 			_adminRepository = adminRepository;
+			_jwtService = jwtService;
+			_jwtSettings = jwtSettings.Value;
 		}
 
-		public async Task ChangePassword(int id, string currentPassword, string newPassword)
+		/// <summary>
+		/// Admin giriþi yapar ve JWT token döner
+		/// </summary>
+		public async Task<LoginResponseDTO> LoginAsync(AdminLoginDTO loginDto)
 		{
-			var exists = await _adminRepository.AnyEntityAsync<Admin>(id);
-			if (!exists)
+			// Kullanýcý adý ve þifre doðrulama
+			var isValid = await ValidateCredentialsAsync(loginDto.Username, loginDto.Password);
+			if (!isValid)
+			{
+				throw new BusinessException("Kullanýcý adý veya þifre hatalý!");
+			}
+
+			// Admin bilgilerini al
+			var admin = await GetByUsernameAsync(loginDto.Username);
+			if (admin == null)
+			{
+				throw new NotFoundException("Admin bulunamadý!");
+			}
+
+			// JWT token oluþtur
+			var token = _jwtService.GenerateToken(admin.Id, admin.Username);
+
+			// Response döndür
+			return new LoginResponseDTO
+			{
+				Token = token,
+				ExpiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpirationInMinutes),
+				Admin = admin
+			};
+		}
+
+		/// <summary>
+		/// Admin þifresini deðiþtirir
+		/// </summary>
+		public async Task ChangePasswordAsync(int id, string currentPassword, string newPassword)
+		{
+			var admin = await _adminRepository.GetByIdAsync(id);
+			if (admin == null)
 				throw new NotFoundException($"{id} ID'li admin bulunamadý.");
-			
-			// TODO: Þifre doðrulama ve hash oluþturma
-			string newPasswordHash = newPassword; // Hash iþlemi eklenecek
+
+			// Mevcut þifre doðrulama
+			var isValid = await ValidateCredentialsAsync(admin.Username, currentPassword);
+			if (!isValid)
+				throw new BusinessException("Mevcut þifre hatalý!");
+
+			// TODO: Þifre hash iþlemi eklenecek
+			string newPasswordHash = newPassword;
 			await _adminRepository.ChangePassword(id, newPasswordHash);
 		}
 
-		public async Task<bool> ValidateCredentials(string username, string passwordHash)
+		/// <summary>
+		/// Kullanýcý adý ve þifre doðrular
+		/// </summary>
+		public async Task<bool> ValidateCredentialsAsync(string username, string password)
 		{
-			return await _adminRepository.ValidateCredentials(username, passwordHash);
+			return await _adminRepository.ValidateCredentials(username, password);
 		}
 
+		/// <summary>
+		/// Kullanýcý adýna göre admin getirir
+		/// </summary>
 		public async Task<AdminDTO?> GetByUsernameAsync(string username)
 		{
 			var entity = await _adminRepository.GetByUsernameAsync(username);

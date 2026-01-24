@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Portfoilo.Business.Abstract;
 using Portfoilo.Entities.DTOs;
@@ -66,9 +67,10 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Get profile with messages
+		/// Get profile with messages (Admin only)
 		/// </summary>
 		[HttpGet("{id}/WithMessages")]
+		[Authorize]
 		public async Task<IActionResult> GetWithMessages(int id)
 		{
 			var result = await _profileService.GetWithMessagesAsync(id);
