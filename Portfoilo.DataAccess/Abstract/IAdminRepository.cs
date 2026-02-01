@@ -1,16 +1,22 @@
 ﻿using Portfoilo.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Portfoilo.DataAccess.Abstract
 {
 	public interface IAdminRepository : IGenericRepository<Admin>
 	{
-		Task ChangePassword(int id, string newPasswordHash);
-		Task<bool> ValidateCredentials(string username, string passwordHash);
+		/// <summary>
+		/// Admin şifresini günceller
+		/// </summary>
+		Task ChangePasswordAsync(int id, string newPasswordHash);
+
+		/// <summary>
+		/// Kullanıcı adının var olup olmadığını kontrol eder (Hızlı - Any() kullanır)
+		/// </summary>
+		Task<bool> UsernameExistsAsync(string username);
+
+		/// <summary>
+		/// Kullanıcı adına göre admin getirir
+		/// </summary>
 		Task<Admin?> GetByUsernameAsync(string username);
 	}
 }

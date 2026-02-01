@@ -14,85 +14,73 @@ namespace Portfoilo.Business.Concrete
 		private readonly IAdminRepository _adminRepository;
 		private readonly IJwtService _jwtService;
 		private readonly JwtSettings _jwtSettings;
+		private readonly IPasswordHasher _passwordHasher;
 
 		public AdminManager(
 			IAdminRepository adminRepository,
 			IMapper mapper,
 			IJwtService jwtService,
-			IOptions<JwtSettings> jwtSettings) : base(adminRepository, mapper)
+			IOptions<JwtSettings> jwtSettings,
+			IPasswordHasher passwordHasher) : base(adminRepository, mapper)
 		{
 			_adminRepository = adminRepository;
 			_jwtService = jwtService;
 			_jwtSettings = jwtSettings.Value;
+			_passwordHasher = passwordHasher;
 		}
 
-		/// <summary>
-		/// Admin giriþi yapar ve JWT token döner
-		/// </summary>
+		/// <inheritdoc />
 		public async Task<LoginResponseDTO> LoginAsync(AdminLoginDTO loginDto)
 		{
-			// Kullanýcý adý ve þifre doðrulama
-			var isValid = await ValidateCredentialsAsync(loginDto.Username, loginDto.Password);
-			if (!isValid)
-			{
-				throw new BusinessException("Kullanýcý adý veya þifre hatalý!");
-			}
-
-			// Admin bilgilerini al
-			var admin = await GetByUsernameAsync(loginDto.Username);
+			var admin = await _adminRepository.GetByUsernameAsync(loginDto.Username);
 			if (admin == null)
-			{
-				throw new NotFoundException("Admin bulunamadý!");
-			}
+				throw new BusinessException("Kullanýcý adý veya þifre hatalý!");
 
-			// JWT token oluþtur
+			if (!_passwordHasher.VerifyPassword(loginDto.Password, admin.Password_hash))
+				throw new BusinessException("Kullanýcý adý veya þifre hatalý!");
+
 			var token = _jwtService.GenerateToken(admin.Id, admin.Username);
 
-			// Response döndür
 			return new LoginResponseDTO
 			{
 				Token = token,
 				ExpiresAt = DateTime.UtcNow.AddMinutes(_jwtSettings.ExpirationInMinutes),
-				Admin = admin
+				Admin = _mapper.Map<AdminDTO>(admin)
 			};
 		}
 
-		/// <summary>
-		/// Admin þifresini deðiþtirir
-		/// </summary>
+		/// <inheritdoc />
+		public override async Task<AdminDTO> AddAsync(AdminCreateDTO createDto)
+		{
+			if (await _adminRepository.UsernameExistsAsync(createDto.Username))
+				throw new BusinessException($"'{createDto.Username}' kullanýcý adý zaten kullanýlýyor!");
+
+			var admin = _mapper.Map<Admin>(createDto);
+			admin.Password_hash = _passwordHasher.HashPassword(createDto.Password);
+
+			var created = await _adminRepository.AddAsync(admin);
+			return _mapper.Map<AdminDTO>(created);
+		}
+
+		/// <inheritdoc />
 		public async Task ChangePasswordAsync(int id, string currentPassword, string newPassword)
 		{
 			var admin = await _adminRepository.GetByIdAsync(id);
 			if (admin == null)
 				throw new NotFoundException($"{id} ID'li admin bulunamadý.");
 
-			// Mevcut þifre doðrulama
-			var isValid = await ValidateCredentialsAsync(admin.Username, currentPassword);
-			if (!isValid)
+			if (!_passwordHasher.VerifyPassword(currentPassword, admin.Password_hash))
 				throw new BusinessException("Mevcut þifre hatalý!");
 
-			// TODO: Þifre hash iþlemi eklenecek
-			string newPasswordHash = newPassword;
-			await _adminRepository.ChangePassword(id, newPasswordHash);
+			var newPasswordHash = _passwordHasher.HashPassword(newPassword);
+			await _adminRepository.ChangePasswordAsync(id, newPasswordHash);
 		}
 
-		/// <summary>
-		/// Kullanýcý adý ve þifre doðrular
-		/// </summary>
-		public async Task<bool> ValidateCredentialsAsync(string username, string password)
-		{
-			return await _adminRepository.ValidateCredentials(username, password);
-		}
-
-		/// <summary>
-		/// Kullanýcý adýna göre admin getirir
-		/// </summary>
+		/// <inheritdoc />
 		public async Task<AdminDTO?> GetByUsernameAsync(string username)
 		{
 			var entity = await _adminRepository.GetByUsernameAsync(username);
-			if (entity == null)
-				return null;
-			return _mapper.Map<AdminDTO>(entity);
+			return entity == null ? null : _mapper.Map<AdminDTO>(entity);
 		}
 	}
 }

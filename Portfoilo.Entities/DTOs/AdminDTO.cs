@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace Portfoilo.Entities.DTOs
 {
 	public class AdminDTO
@@ -8,25 +10,43 @@ namespace Portfoilo.Entities.DTOs
 
 	public class AdminCreateDTO
 	{
-		public string Username { get; set; } = string.Empty;
-		public string Password { get; set; } = string.Empty;
+		[Required(ErrorMessage = "Kullanýcý adý zorunludur.")]
+		[MinLength(3, ErrorMessage = "Kullanýcý adý en az 3 karakter olmalýdýr.")]
+		[MaxLength(50, ErrorMessage = "Kullanýcý adý en fazla 50 karakter olabilir.")]
+		public string Username { get; set; } = null!;
+
+		[Required(ErrorMessage = "Þifre zorunludur.")]
+		[MinLength(6, ErrorMessage = "Þifre en az 6 karakter olmalýdýr.")]
+		[MaxLength(100, ErrorMessage = "Þifre en fazla 100 karakter olabilir.")]
+		public string Password { get; set; } = null!;
 	}
 
 	public class AdminUpdateDTO
 	{
-		public string Username { get; set; } = string.Empty;
+		[Required(ErrorMessage = "Kullanýcý adý zorunludur.")]
+		[MinLength(3, ErrorMessage = "Kullanýcý adý en az 3 karakter olmalýdýr.")]
+		[MaxLength(50, ErrorMessage = "Kullanýcý adý en fazla 50 karakter olabilir.")]
+		public string Username { get; set; } = null!;
 	}
 
 	public class AdminLoginDTO
 	{
-		public string Username { get; set; } = string.Empty;
-		public string Password { get; set; } = string.Empty;
+		[Required(ErrorMessage = "Kullanýcý adý zorunludur.")]
+		public string Username { get; set; } = null!;
+
+		[Required(ErrorMessage = "Þifre zorunludur.")]
+		public string Password { get; set; } = null!;
 	}
 
 	public class AdminChangePasswordDTO
 	{
-		public string CurrentPassword { get; set; } = string.Empty;
-		public string NewPassword { get; set; } = string.Empty;
+		[Required(ErrorMessage = "Mevcut þifre zorunludur.")]
+		public string CurrentPassword { get; set; } = null!;
+
+		[Required(ErrorMessage = "Yeni þifre zorunludur.")]
+		[MinLength(6, ErrorMessage = "Yeni þifre en az 6 karakter olmalýdýr.")]
+		[MaxLength(100, ErrorMessage = "Yeni þifre en fazla 100 karakter olabilir.")]
+		public string NewPassword { get; set; } = null!;
 	}
 
 	/// <summary>

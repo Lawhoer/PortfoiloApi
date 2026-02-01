@@ -1,11 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Portfoilo.DataAccess.Contrete
 {
@@ -15,7 +10,8 @@ namespace Portfoilo.DataAccess.Contrete
 		{
 		}
 
-		public async Task ChangePassword(int id, string newPasswordHash)
+		/// <inheritdoc />
+		public async Task ChangePasswordAsync(int id, string newPasswordHash)
 		{
 			var admin = await _context.Admins.FindAsync(id);
 			if (admin != null)
@@ -25,11 +21,13 @@ namespace Portfoilo.DataAccess.Contrete
 			}
 		}
 
-		public async Task<bool> ValidateCredentials(string username, string passwordHash)
+		/// <inheritdoc />
+		public async Task<bool> UsernameExistsAsync(string username)
 		{
-            return await _context.Admins.AnyAsync(a => a.Username == username && a.Password_hash == passwordHash);
+			return await _context.Admins.AnyAsync(a => a.Username == username);
 		}
 
+		/// <inheritdoc />
 		public async Task<Admin?> GetByUsernameAsync(string username)
 		{
 			return await _context.Admins.FirstOrDefaultAsync(a => a.Username == username);

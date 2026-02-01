@@ -20,7 +20,7 @@ namespace Portfoilo.API.Controllers
 		/// <summary>
 		/// Admin girişi - JWT token döner
 		/// </summary>
-		[HttpPost("Login")]
+		[HttpPost("login")]
 		[AllowAnonymous]
 		public async Task<IActionResult> Login([FromBody] AdminLoginDTO loginDto)
 		{
@@ -29,9 +29,20 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Admin şifresini değiştir
+		/// Yeni admin oluşturur (İlk kurulum için - Production'da kapatılmalı)
 		/// </summary>
-		[HttpPut("{id}/ChangePassword")]
+		[HttpPost("register")]
+		[AllowAnonymous] // TODO: Production'da bu endpoint kapatılmalı veya [Authorize] yapılmalı
+		public async Task<IActionResult> Register([FromBody] AdminCreateDTO createDto)
+		{
+			var admin = await _adminService.AddAsync(createDto);
+			return CreatedAtAction(nameof(GetById), new { id = admin.Id }, admin);
+		}
+
+		/// <summary>
+		/// Admin şifresini değiştirir
+		/// </summary>
+		[HttpPut("{id}/change-password")]
 		public async Task<IActionResult> ChangePassword(int id, [FromBody] AdminChangePasswordDTO changePasswordDto)
 		{
 			await _adminService.ChangePasswordAsync(id, changePasswordDto.CurrentPassword, changePasswordDto.NewPassword);

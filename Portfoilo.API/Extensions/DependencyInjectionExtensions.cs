@@ -56,6 +56,7 @@ namespace Portfoilo.API.Extensions
 		/// </summary>
 		public static IServiceCollection AddBusinessServices(this IServiceCollection services)
 		{
+			services.AddSingleton<IPasswordHasher, PasswordHasher>();
 			services.AddScoped<IJwtService, JwtManager>();
 			services.AddScoped<IAdminService, AdminManager>();
 			services.AddScoped<IProfileService, ProfileManager>();
