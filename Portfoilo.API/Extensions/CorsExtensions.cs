@@ -1,27 +1,24 @@
 namespace Portfoilo.API.Extensions
 {
 	/// <summary>
-	/// CORS yapýlandýrmasý için extension metodlarý
+	/// Geliþtirme süreci için tüm CORS isteklerine izin veren extension metodlarý
 	/// </summary>
 	public static class CorsExtensions
 	{
-		public const string PolicyName = "AllowSpecificOrigins";
+		public const string PolicyName = "AllowAll";
 
 		/// <summary>
-		/// CORS servislerini DI container'a ekler
+		/// Tüm kaynaklara izin veren CORS servisini DI container'a ekler
 		/// </summary>
 		public static IServiceCollection AddCorsPolicy(this IServiceCollection services, IConfiguration configuration)
 		{
-			var allowedOrigins = configuration.GetSection("CorsSettings:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
-
 			services.AddCors(options =>
 			{
 				options.AddPolicy(PolicyName, policy =>
 				{
-					policy.WithOrigins(allowedOrigins)
-						  .AllowAnyHeader()
-						  .AllowAnyMethod()
-						  .AllowCredentials();
+					policy.AllowAnyOrigin()   // Herhangi bir domainden gelen isteðe izin ver
+						  .AllowAnyHeader()   // Herhangi bir header'a izin ver
+						  .AllowAnyMethod();  // Herhangi bir HTTP metoduna (GET, POST vb.) izin ver
 				});
 			});
 

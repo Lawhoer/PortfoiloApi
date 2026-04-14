@@ -9,12 +9,12 @@ using Portfoilo.DataAccess.Contrete;
 namespace Portfoilo.API.Extensions
 {
 	/// <summary>
-	/// Dependency Injection servis kayýtlarý için extension metodlarý
+	/// Dependency Injection servis kayï¿½tlarï¿½ iï¿½in extension metodlarï¿½
 	/// </summary>
 	public static class DependencyInjectionExtensions
 	{
 		/// <summary>
-		/// Veritabaný baðlantýsýný (DbContext) DI container'a ekler
+		/// Veritabanï¿½ baï¿½lantï¿½sï¿½nï¿½ (DbContext) DI container'a ekler
 		/// </summary>
 		public static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
 		{
@@ -34,7 +34,7 @@ namespace Portfoilo.API.Extensions
 		}
 
 		/// <summary>
-		/// DataAccess katmaný repository'lerini DI container'a ekler
+		/// DataAccess katmanï¿½ repository'lerini DI container'a ekler
 		/// </summary>
 		public static IServiceCollection AddRepositories(this IServiceCollection services)
 		{
@@ -47,12 +47,13 @@ namespace Portfoilo.API.Extensions
 			services.AddScoped<ISocialRepository, SocialRepository>();
 			services.AddScoped<IPlaylistRepository, PlaylistRepository>();
 			services.AddScoped<IContactMessageRepository, ContactMessageRepository>();
+			services.AddScoped<IUploadedFileRepository, UploadedFileRepository>();
 
 			return services;
 		}
 
 		/// <summary>
-		/// Business katmaný servislerini DI container'a ekler
+		/// Business katmanï¿½ servislerini DI container'a ekler
 		/// </summary>
 		public static IServiceCollection AddBusinessServices(this IServiceCollection services)
 		{
@@ -67,12 +68,13 @@ namespace Portfoilo.API.Extensions
 			services.AddScoped<ISocialService, SocialManager>();
 			services.AddScoped<IPlaylistService, PlaylistManager>();
 			services.AddScoped<IContactMessageService, ContactMessageManager>();
+			services.AddScoped<IUploadedFileService, UploadedFileManager>();
 
 			return services;
 		}
 
 		/// <summary>
-		/// Tüm uygulama servislerini tek seferde DI container'a ekler
+		/// Tï¿½m uygulama servislerini tek seferde DI container'a ekler
 		/// </summary>
 		public static IServiceCollection AddApplicationServices(this IServiceCollection services, IConfiguration configuration)
 		{

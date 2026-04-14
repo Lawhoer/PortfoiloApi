@@ -40,7 +40,7 @@ try
 		app.UseSwaggerUi();
 	}
 
-	app.UseJwtAuthentication();
+	//app.UseJwtAuthentication();
 	app.MapControllers();
 
 	Log.Information("Portfoilo API baþarýyla baþlatýldý");

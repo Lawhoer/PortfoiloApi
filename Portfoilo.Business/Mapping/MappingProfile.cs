@@ -59,6 +59,10 @@ namespace Portfoilo.Business.Mapping
 			CreateMap<ContactMessage, ContactMessageDTO>();
 			CreateMap<ContactMessageCreateDTO, ContactMessage>();
 			CreateMap<ContactMessageUpdateDTO, ContactMessage>();
+
+			// UploadedFile Mapping
+			CreateMap<UploadedFile, UploadedFileDTO>()
+				.ForMember(dest => dest.FileCategory, opt => opt.MapFrom(src => src.FileCategory.ToString()));
 		}
 	}
 }

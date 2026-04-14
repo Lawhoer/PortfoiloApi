@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Portfoilo.Entities;
 
 namespace Portfoilo.DataAccess
@@ -22,5 +22,6 @@ namespace Portfoilo.DataAccess
 		public DbSet<Social> Socials { get; set; }
 		public DbSet<Playlist> Playlists { get; set; }
 		public DbSet<ContactMessage> ContactMessages { get; set; }
+		public DbSet<UploadedFile> UploadedFiles { get; set; }
 	}
 }
