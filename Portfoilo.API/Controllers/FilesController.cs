@@ -60,6 +60,38 @@ namespace Portfoilo.API.Controllers
             return Ok(result);
         }
 
+        // gereksiz şimdilik cünkü özel dosya iletmiyoruz
+        /// <summary>
+        /// Görsel dosyayı doğrudan döndürür. Örnek: GET /api/files/image/abc123.jpg
+        /// </summary>
+        [HttpGet("image/{filename}")]
+        public IActionResult GetImage(string filename)
+        {
+            var webRootPath = _env.WebRootPath
+                ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+
+            var filePath = Path.Combine(webRootPath, "files", "images", filename);
+
+            if (!System.IO.File.Exists(filePath))
+                return NotFound(new { Message = "Resim bulunamadı." });
+
+            var ext = Path.GetExtension(filename).ToLowerInvariant();
+            var contentType = ext switch
+            {
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png"            => "image/png",
+                ".gif"            => "image/gif",
+                ".webp"           => "image/webp",
+                ".svg"            => "image/svg+xml",
+                ".bmp"            => "image/bmp",
+                ".ico"            => "image/x-icon",
+                _                 => "application/octet-stream"
+            };
+
+            var stream = System.IO.File.OpenRead(filePath);
+            return File(stream, contentType);
+        }
+
         // ========== YAZMA İŞLEMLERİ (Korumalı) ==========
 
         /// <summary>

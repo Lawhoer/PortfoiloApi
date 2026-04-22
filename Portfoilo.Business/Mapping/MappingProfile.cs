@@ -56,9 +56,12 @@ namespace Portfoilo.Business.Mapping
 			CreateMap<PlaylistUpdateDTO, Playlist>();
 
 			// ContactMessage Mapping
-			CreateMap<ContactMessage, ContactMessageDTO>();
+			CreateMap<ContactMessage, ContactMessageDTO>()
+				.ForMember(dest => dest.IsRead, opt => opt.MapFrom(src => src.is_read))
+				.ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(src => src.Created_at));
 			CreateMap<ContactMessageCreateDTO, ContactMessage>();
-			CreateMap<ContactMessageUpdateDTO, ContactMessage>();
+			CreateMap<ContactMessageUpdateDTO, ContactMessage>()
+				.ForMember(dest => dest.is_read, opt => opt.MapFrom(src => src.IsRead));
 
 			// UploadedFile Mapping
 			CreateMap<UploadedFile, UploadedFileDTO>()

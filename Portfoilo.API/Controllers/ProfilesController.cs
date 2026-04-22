@@ -70,7 +70,7 @@ namespace Portfoilo.API.Controllers
 		/// Get profile with messages (Admin only)
 		/// </summary>
 		[HttpGet("{id}/WithMessages")]
-		[Authorize]
+		//[Authorize]
 		public async Task<IActionResult> GetWithMessages(int id)
 		{
 			var result = await _profileService.GetWithMessagesAsync(id);

@@ -22,7 +22,7 @@ namespace Portfoilo.API.Controllers
 		/// Get messages by profile ID (Admin only)
 		/// </summary>
 		[HttpGet("ByProfile/{profileId}")]
-		[Authorize]
+		//[Authorize]
 		public async Task<IActionResult> GetByProfileId(int profileId)
 		{
 			var result = await _contactMessageService.GetByProfileIdAsync(profileId);
@@ -33,7 +33,7 @@ namespace Portfoilo.API.Controllers
 		/// Get unread messages by profile ID (Admin only)
 		/// </summary>
 		[HttpGet("ByProfile/{profileId}/Unread")]
-		[Authorize]
+		//[Authorize]
 		public async Task<IActionResult> GetUnreadMessages(int profileId)
 		{
 			var result = await _contactMessageService.GetUnreadMessagesAsync(profileId);
@@ -44,7 +44,7 @@ namespace Portfoilo.API.Controllers
 		/// Get unread message count by profile ID (Admin only)
 		/// </summary>
 		[HttpGet("ByProfile/{profileId}/UnreadCount")]
-		[Authorize]
+		//[Authorize]
 		public async Task<IActionResult> GetUnreadCount(int profileId)
 		{
 			var result = await _contactMessageService.GetUnreadCountAsync(profileId);
@@ -55,7 +55,7 @@ namespace Portfoilo.API.Controllers
 		/// Mark message as read (Admin only)
 		/// </summary>
 		[HttpPut("{id}/MarkAsRead")]
-		[Authorize]
+		//[Authorize]
 		public async Task<IActionResult> MarkAsRead(int id)
 		{
 			await _contactMessageService.MarkAsReadAsync(id);
@@ -66,7 +66,7 @@ namespace Portfoilo.API.Controllers
 		/// Get recent messages by profile ID (Admin only)
 		/// </summary>
 		[HttpGet("ByProfile/{profileId}/Recent/{count}")]
-		[Authorize]
+		//[Authorize]
 		public async Task<IActionResult> GetRecentMessages(int profileId, int count)
 		{
 			var result = await _contactMessageService.GetRecentMessagesAsync(profileId, count);

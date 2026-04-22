@@ -45,7 +45,7 @@ namespace Portfoilo.API.Controllers
 		/// Add a new entity (Requires authentication)
 		/// </summary>
 		[HttpPost]
-		[Authorize]
+		//[Authorize]
 		public virtual async Task<IActionResult> Add([FromBody] TCreateDto createDto)
 		{
 			var created = await _service.AddAsync(createDto);
@@ -56,7 +56,7 @@ namespace Portfoilo.API.Controllers
 		/// Update an existing entity (Requires authentication)
 		/// </summary>
 		[HttpPut("{id}")]
-		[Authorize]
+		//[Authorize]
 		public virtual async Task<IActionResult> Update(int id, [FromBody] TUpdateDto updateDto)
 		{
 			var updated = await _service.UpdateAsync(id, updateDto);
@@ -67,7 +67,7 @@ namespace Portfoilo.API.Controllers
 		/// Delete an entity by ID (Requires authentication)
 		/// </summary>
 		[HttpDelete("{id}")]
-		[Authorize]
+		//[Authorize]
 		public virtual async Task<IActionResult> Delete(int id)
 		{
 			await _service.DeleteAsync(id);

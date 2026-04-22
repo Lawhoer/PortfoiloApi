@@ -1,17 +1,17 @@
-// Uygulamanýn temelini atar. Ayarlar (appsettings.json), loglama ve çevre deðiþkenlerini yükler.
+// Uygulamanï¿½n temelini atar. Ayarlar (appsettings.json), loglama ve ï¿½evre deï¿½iï¿½kenlerini yï¿½kler.
 using Portfoilo.API.Extensions;
 using Serilog;
 
-// Bootstrap Logger - Uygulama baþlamadan önce hatalarý yakalamak için
+// Bootstrap Logger - Uygulama baï¿½lamadan ï¿½nce hatalarï¿½ yakalamak iï¿½in
 SerilogExtensions.CreateBootstrapLogger();
 
 try
 {
-	Log.Information("Portfoilo API baþlatýlýyor...");
+	Log.Information("Portfoilo API baï¿½latï¿½lï¿½yor...");
 
 	var builder = WebApplication.CreateBuilder(args);
 
-	// ===== SERVÝS KAYITLARI =====
+	// ===== SERVï¿½S KAYITLARI =====
 	builder.Host.AddSerilog();
 	builder.Services.AddControllers();
 	builder.Services.AddCorsPolicy(builder.Configuration);
@@ -23,13 +23,13 @@ try
 		{
 			document.Info.Title = "Portfoilo API";
 			document.Info.Version = "v1";
-			document.Info.Description = "Portfolyo Projesi API Dokümantasyonu";
+			document.Info.Description = "Portfolyo Projesi API Dokï¿½mantasyonu";
 		};
 	});
 
 	var app = builder.Build();
 
-	// ===== MÝDDLEWARE PÝPELÝNE =====
+	// ===== Mï¿½DDLEWARE Pï¿½PELï¿½NE =====
 	app.UseSerilogLogging();
 	app.UseExceptionHandling();
 	app.UseCorsPolicy();
@@ -40,15 +40,16 @@ try
 		app.UseSwaggerUi();
 	}
 
+	app.UseStaticFiles();
 	//app.UseJwtAuthentication();
 	app.MapControllers();
 
-	Log.Information("Portfoilo API baþarýyla baþlatýldý");
+	Log.Information("Portfoilo API baï¿½arï¿½yla baï¿½latï¿½ldï¿½");
 	app.Run();
 }
 catch (Exception ex)
 {
-	Log.Fatal(ex, "Portfoilo API baþlatýlýrken kritik hata oluþtu");
+	Log.Fatal(ex, "Portfoilo API baï¿½latï¿½lï¿½rken kritik hata oluï¿½tu");
 }
 finally
 {
