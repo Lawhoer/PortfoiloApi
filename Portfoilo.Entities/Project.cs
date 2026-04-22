@@ -20,6 +20,7 @@ namespace Portfoilo.Entities
 		public string ProjectUrl { get; set; } = string.Empty;
 		public string Created_at { get; set; } = string.Empty;
 		public int DisplayOrder { get; set; } // For ordering multiple career entries
+		public bool IsPublished { get; set; } = false;
 
 		public ICollection<ProjectImage> ProjectImages { get; set; } = new List<ProjectImage>();
 

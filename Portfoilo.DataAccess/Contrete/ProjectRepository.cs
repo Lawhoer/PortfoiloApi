@@ -49,5 +49,22 @@ namespace Portfoilo.DataAccess.Contrete
 				.AsNoTracking()
 				.FirstOrDefaultAsync(p => p.Id == projectId);
 		}
+
+		public async Task<List<Project>> GetPublishedByProfileIdAsync(int profileId)
+		{
+			return await _context.Projects
+				.Where(p => p.ProfileID == profileId && p.IsPublished)
+				.AsNoTracking()
+				.ToListAsync();
+		}
+
+		public async Task<List<Project>> GetPublishedByProfileIdOrderedAsync(int profileId)
+		{
+			return await _context.Projects
+				.Where(p => p.ProfileID == profileId && p.IsPublished)
+				.OrderBy(p => p.DisplayOrder)
+				.AsNoTracking()
+				.ToListAsync();
+		}
 	}
 }

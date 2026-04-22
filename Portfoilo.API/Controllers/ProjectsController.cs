@@ -54,5 +54,25 @@ namespace Portfoilo.API.Controllers
 			var result = await _projectService.GetRecentProjectsAsync(profileId, count);
 			return Ok(result);
 		}
+
+		/// <summary>
+		/// Get only published projects by profile ID
+		/// </summary>
+		[HttpGet("ByProfile/{profileId}/Published")]
+		public async Task<IActionResult> GetPublishedByProfileId(int profileId)
+		{
+			var result = await _projectService.GetPublishedByProfileIdAsync(profileId);
+			return Ok(result);
+		}
+
+		/// <summary>
+		/// Get only published projects by profile ID ordered by display order
+		/// </summary>
+		[HttpGet("ByProfile/{profileId}/Published/Ordered")]
+		public async Task<IActionResult> GetPublishedByProfileIdOrdered(int profileId)
+		{
+			var result = await _projectService.GetPublishedByProfileIdOrderedAsync(profileId);
+			return Ok(result);
+		}
 	}
 }

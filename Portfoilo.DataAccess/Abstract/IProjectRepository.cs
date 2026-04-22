@@ -13,5 +13,7 @@ namespace Portfoilo.DataAccess.Abstract
 		Task<List<Project>> GetByProfileIdOrderedAsync(int profileId);
 		Task<Project?> GetWithImagesAsync(int projectId);
 		Task<List<Project>> GetRecentProjectsAsync(int profileId, int count);
+		Task<List<Project>> GetPublishedByProfileIdAsync(int profileId);
+		Task<List<Project>> GetPublishedByProfileIdOrderedAsync(int profileId);
 	}
 }

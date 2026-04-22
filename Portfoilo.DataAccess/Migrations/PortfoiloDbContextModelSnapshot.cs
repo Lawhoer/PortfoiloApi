@@ -222,6 +222,9 @@ namespace Portfoilo.DataAccess.Migrations
                     b.Property<int>("DisplayOrder")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("bit");
+
                     b.Property<int>("ProfileID")
                         .HasColumnType("int");
 

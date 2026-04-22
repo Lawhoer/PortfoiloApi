@@ -32,13 +32,25 @@ namespace Portfoilo.Business.Concrete
 		{
 			var entity = await _projectRepository.GetWithImagesAsync(projectId);
 			if (entity == null)
-				throw new NotFoundException($"{projectId} ID'li proje bulunamadý.");
+				throw new NotFoundException($"{projectId} ID'li proje bulunamadï¿½.");
 			return _mapper.Map<ProjectDTO>(entity);
 		}
 
 		public async Task<List<ProjectDTO>> GetRecentProjectsAsync(int profileId, int count)
 		{
 			var entities = await _projectRepository.GetRecentProjectsAsync(profileId, count);
+			return _mapper.Map<List<ProjectDTO>>(entities);
+		}
+
+		public async Task<List<ProjectDTO>> GetPublishedByProfileIdAsync(int profileId)
+		{
+			var entities = await _projectRepository.GetPublishedByProfileIdAsync(profileId);
+			return _mapper.Map<List<ProjectDTO>>(entities);
+		}
+
+		public async Task<List<ProjectDTO>> GetPublishedByProfileIdOrderedAsync(int profileId)
+		{
+			var entities = await _projectRepository.GetPublishedByProfileIdOrderedAsync(profileId);
 			return _mapper.Map<List<ProjectDTO>>(entities);
 		}
 	}
