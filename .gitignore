@@ -362,3 +362,4 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /Portfoilo.API/wwwroot/files/images
+/Portfoilo.API/wwwroot/files/audio
