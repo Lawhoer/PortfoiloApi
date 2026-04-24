@@ -23,5 +23,21 @@ namespace Portfoilo.DataAccess
 		public DbSet<Playlist> Playlists { get; set; }
 		public DbSet<ContactMessage> ContactMessages { get; set; }
 		public DbSet<UploadedFile> UploadedFiles { get; set; }
+	public DbSet<PageEvent> PageEvents { get; set; }
+
+	protected override void OnModelCreating(ModelBuilder modelBuilder)
+	{
+		base.OnModelCreating(modelBuilder);
+
+		modelBuilder.Entity<PageEvent>()
+			.Property(e => e.EventType)
+			.HasConversion<string>();
+
+		modelBuilder.Entity<PageEvent>()
+			.HasOne(e => e.Project)
+			.WithMany()
+			.HasForeignKey(e => e.ProjectId)
+			.OnDelete(DeleteBehavior.SetNull);
+	}
 	}
 }

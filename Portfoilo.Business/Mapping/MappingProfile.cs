@@ -66,6 +66,11 @@ namespace Portfoilo.Business.Mapping
 			// UploadedFile Mapping
 			CreateMap<UploadedFile, UploadedFileDTO>()
 				.ForMember(dest => dest.FileCategory, opt => opt.MapFrom(src => src.FileCategory.ToString()));
+
+			// PageEvent Mapping
+			CreateMap<PageEvent, PageEventDTO>()
+				.ForMember(dest => dest.EventType, opt => opt.MapFrom(src => src.EventType.ToString()));
+			CreateMap<PageEventCreateDTO, PageEvent>();
 		}
 	}
 }

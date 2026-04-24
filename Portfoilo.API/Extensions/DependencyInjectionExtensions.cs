@@ -5,6 +5,7 @@ using Portfoilo.Business.Mapping;
 using Portfoilo.DataAccess;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.DataAccess.Contrete;
+using Portfoilo.Entities;
 
 namespace Portfoilo.API.Extensions
 {
@@ -48,6 +49,7 @@ namespace Portfoilo.API.Extensions
 			services.AddScoped<IPlaylistRepository, PlaylistRepository>();
 			services.AddScoped<IContactMessageRepository, ContactMessageRepository>();
 			services.AddScoped<IUploadedFileRepository, UploadedFileRepository>();
+			services.AddScoped<IPageEventRepository, PageEventRepository>();
 
 			return services;
 		}
@@ -69,6 +71,7 @@ namespace Portfoilo.API.Extensions
 			services.AddScoped<IPlaylistService, PlaylistManager>();
 			services.AddScoped<IContactMessageService, ContactMessageManager>();
 			services.AddScoped<IUploadedFileService, UploadedFileManager>();
+			services.AddScoped<IPageEventService, PageEventManager>();
 
 			return services;
 		}

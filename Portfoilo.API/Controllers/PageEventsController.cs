@@ -1,0 +1,113 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Portfoilo.Business.Abstract;
+using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
+
+namespace Portfoilo.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class PageEventsController : ControllerBase
+    {
+        private readonly IPageEventService _service;
+
+        public PageEventsController(IPageEventService service)
+        {
+            _service = service;
+        }
+
+        // ========== OKUMA İŞLEMLERİ (Admin) ==========
+
+        [HttpGet]
+        //[Authorize]
+        public async Task<IActionResult> GetAll()
+        {
+            var result = await _service.GetAllAsync();
+            return Ok(result);
+        }
+
+        [HttpGet("{id}")]
+        //[Authorize]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var result = await _service.GetByIdAsync(id);
+            return Ok(result);
+        }
+
+        [HttpGet("BySession/{sessionId}")]
+        //[Authorize]
+        public async Task<IActionResult> GetBySession(string sessionId)
+        {
+            var result = await _service.GetBySessionIdAsync(sessionId);
+            return Ok(result);
+        }
+
+        [HttpGet("ByType/{eventType}")]
+        //[Authorize]
+        public async Task<IActionResult> GetByType(EventType eventType)
+        {
+            var result = await _service.GetByEventTypeAsync(eventType);
+            return Ok(result);
+        }
+
+        [HttpGet("ByPath")]
+        //[Authorize]
+        public async Task<IActionResult> GetByPath([FromQuery] string path)
+        {
+            var result = await _service.GetByPagePathAsync(path);
+            return Ok(result);
+        }
+
+        [HttpGet("ByDateRange")]
+        //[Authorize]
+        public async Task<IActionResult> GetByDateRange([FromQuery] DateTime from, [FromQuery] DateTime to)
+        {
+            var result = await _service.GetByDateRangeAsync(from, to);
+            return Ok(result);
+        }
+
+        // ========== YAZMA İŞLEMLERİ (Herkese Açık) ==========
+
+        [HttpPost("track")]
+        public async Task<IActionResult> Track([FromBody] PageEventCreateDTO dto)
+        {
+            var ip = HttpContext.Connection.RemoteIpAddress?.ToString();
+            var ua = Request.Headers.UserAgent.ToString();
+
+            var result = await _service.TrackAsync(dto, ip, ua);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+        }
+
+        [HttpPost("track/batch")]
+        public async Task<IActionResult> TrackBatch([FromBody] PageEventBatchCreateDTO dto)
+        {
+            var ip = HttpContext.Connection.RemoteIpAddress?.ToString();
+            var ua = Request.Headers.UserAgent.ToString();
+
+            var results = await _service.TrackBatchAsync(dto, ip, ua);
+            return Ok(results);
+        }
+
+        // ========== SİLME İŞLEMLERİ (Admin) ==========
+
+        [HttpDelete("{id}")]
+        //[Authorize]
+        public async Task<IActionResult> Delete(int id)
+        {
+            await _service.DeleteAsync(id);
+            return NoContent();
+        }
+
+        /// <summary>
+        /// Belirtilen tarihten eski tüm eventleri siler. Örnek: DELETE /api/pageevents/cleanup?before=2024-01-01
+        /// </summary>
+        [HttpDelete("cleanup")]
+        //[Authorize]
+        public async Task<IActionResult> Cleanup([FromQuery] DateTime before)
+        {
+            await _service.DeleteOlderThanAsync(before);
+            return Ok(new { Message = $"{before:yyyy-MM-dd} tarihinden eski eventler silindi." });
+        }
+    }
+}
