@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
 using Portfoilo.Entities.DTOs;
+using Portfoilo.Entities.Helpers;
 
 namespace Portfoilo.DataAccess.Contrete
 {
@@ -59,7 +60,7 @@ namespace Portfoilo.DataAccess.Contrete
 
         public async Task<PageViewAnalyticsDTO> GetPageViewAnalyticsAsync()
         {
-            var now = DateTime.UtcNow;
+            var now = TimeHelper.NowIstanbul;
             var todayStart = now.Date;
             var weekStart = todayStart.AddDays(-(int)now.DayOfWeek);
             var monthStart = new DateTime(now.Year, now.Month, 1);
@@ -97,7 +98,7 @@ namespace Portfoilo.DataAccess.Contrete
 
         public async Task<List<ProjectClickAnalyticsDTO>> GetProjectClickAnalyticsAsync()
         {
-            var now = DateTime.UtcNow;
+            var now = TimeHelper.NowIstanbul;
             var todayStart = now.Date;
             var weekStart = todayStart.AddDays(-(int)now.DayOfWeek);
             var monthStart = new DateTime(now.Year, now.Month, 1);

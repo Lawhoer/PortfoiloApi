@@ -4,6 +4,7 @@ using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
 using Portfoilo.Entities.DTOs;
 using Portfoilo.Entities.Exceptions;
+using Portfoilo.Entities.Helpers;
 
 namespace Portfoilo.Business.Concrete
 {
@@ -67,7 +68,7 @@ namespace Portfoilo.Business.Concrete
             var entity = _mapper.Map<PageEvent>(dto);
             entity.IpAddress = ipAddress;
             entity.UserAgent = userAgent;
-            entity.CreatedAt = DateTime.UtcNow;
+            entity.CreatedAt = TimeHelper.NowIstanbul;
 
             var created = await _repository.AddAsync(entity);
             return _mapper.Map<PageEventDTO>(created);

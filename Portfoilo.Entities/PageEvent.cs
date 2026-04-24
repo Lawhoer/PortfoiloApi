@@ -47,6 +47,6 @@ namespace Portfoilo.Entities
         [MaxLength(1000)]
         public string? ExtraData { get; set; }
 
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedAt { get; set; }
     }
 }

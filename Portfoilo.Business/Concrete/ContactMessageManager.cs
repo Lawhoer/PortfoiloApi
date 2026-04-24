@@ -4,6 +4,7 @@ using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
 using Portfoilo.Entities.DTOs;
 using Portfoilo.Entities.Exceptions;
+using Portfoilo.Entities.Helpers;
 
 namespace Portfoilo.Business.Concrete
 {
@@ -14,6 +15,17 @@ namespace Portfoilo.Business.Concrete
 		public ContactMessageManager(IContactMessageRepository contactMessageRepository, IMapper mapper) : base(contactMessageRepository, mapper)
 		{
 			_contactMessageRepository = contactMessageRepository;
+		}
+
+		public override async Task<ContactMessageDTO> AddAsync(ContactMessageCreateDTO createDto)
+		{
+			var entity = _mapper.Map<ContactMessage>(createDto);
+			entity.Created_at = TimeHelper.NowIstanbul;
+
+			await CheckForeignKeys(entity);
+
+			var created = await _contactMessageRepository.AddAsync(entity);
+			return _mapper.Map<ContactMessageDTO>(created);
 		}
 
 		public async Task<List<ContactMessageDTO>> GetByProfileIdAsync(int profileId)
@@ -37,7 +49,7 @@ namespace Portfoilo.Business.Concrete
 		{
 			var exists = await _contactMessageRepository.AnyEntityAsync<ContactMessage>(messageId);
 			if (!exists)
-				throw new NotFoundException($"{messageId} ID'li mesaj bulunamadý.");
+				throw new NotFoundException($"{messageId} ID'li mesaj bulunamadï¿½.");
 			await _contactMessageRepository.MarkAsReadAsync(messageId);
 		}
 

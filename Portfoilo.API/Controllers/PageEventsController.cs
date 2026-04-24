@@ -19,7 +19,7 @@ namespace Portfoilo.API.Controllers
 
         // ========== ANALİTİK (Admin) ==========
 
-        [HttpGet("analytics/summary")]
+        [HttpGet("stats/summary")]
         //[Authorize]
         public async Task<IActionResult> GetSummary()
         {
@@ -27,7 +27,7 @@ namespace Portfoilo.API.Controllers
             return Ok(result);
         }
 
-        [HttpGet("analytics/pageviews")]
+        [HttpGet("stats/visits")]
         //[Authorize]
         public async Task<IActionResult> GetPageViewAnalytics()
         {
@@ -35,7 +35,7 @@ namespace Portfoilo.API.Controllers
             return Ok(result);
         }
 
-        [HttpGet("analytics/projectclicks")]
+        [HttpGet("stats/projectclicks")]
         //[Authorize]
         public async Task<IActionResult> GetProjectClickAnalytics()
         {
