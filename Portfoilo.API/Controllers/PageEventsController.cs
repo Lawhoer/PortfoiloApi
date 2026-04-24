@@ -17,6 +17,32 @@ namespace Portfoilo.API.Controllers
             _service = service;
         }
 
+        // ========== ANALİTİK (Admin) ==========
+
+        [HttpGet("analytics/summary")]
+        //[Authorize]
+        public async Task<IActionResult> GetSummary()
+        {
+            var result = await _service.GetAnalyticsSummaryAsync();
+            return Ok(result);
+        }
+
+        [HttpGet("analytics/pageviews")]
+        //[Authorize]
+        public async Task<IActionResult> GetPageViewAnalytics()
+        {
+            var result = await _service.GetPageViewAnalyticsAsync();
+            return Ok(result);
+        }
+
+        [HttpGet("analytics/projectclicks")]
+        //[Authorize]
+        public async Task<IActionResult> GetProjectClickAnalytics()
+        {
+            var result = await _service.GetProjectClickAnalyticsAsync();
+            return Ok(result);
+        }
+
         // ========== OKUMA İŞLEMLERİ (Admin) ==========
 
         [HttpGet]

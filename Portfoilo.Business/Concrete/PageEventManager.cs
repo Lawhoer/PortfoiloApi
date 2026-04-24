@@ -95,5 +95,29 @@ namespace Portfoilo.Business.Concrete
                 ?? throw new NotFoundException($"{id} ID'li event bulunamadı.");
             await _repository.DeleteAsync(entity);
         }
+
+        public async Task<PageViewAnalyticsDTO> GetPageViewAnalyticsAsync()
+        {
+            return await _repository.GetPageViewAnalyticsAsync();
+        }
+
+        public async Task<List<ProjectClickAnalyticsDTO>> GetProjectClickAnalyticsAsync()
+        {
+            return await _repository.GetProjectClickAnalyticsAsync();
+        }
+
+        public async Task<AnalyticsSummaryDTO> GetAnalyticsSummaryAsync()
+        {
+            var pageViews     = await _repository.GetPageViewAnalyticsAsync();
+            var projectClicks = await _repository.GetProjectClickAnalyticsAsync();
+            var uniqueSessions = await _repository.GetUniqueSessionCountAsync();
+
+            return new AnalyticsSummaryDTO
+            {
+                PageViews          = pageViews,
+                ProjectClicks      = projectClicks,
+                TotalUniqueSessions = uniqueSessions
+            };
+        }
     }
 }

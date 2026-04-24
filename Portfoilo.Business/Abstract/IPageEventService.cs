@@ -15,5 +15,9 @@ namespace Portfoilo.Business.Abstract
         Task<List<PageEventDTO>> TrackBatchAsync(PageEventBatchCreateDTO dto, string? ipAddress, string? userAgent);
         Task DeleteOlderThanAsync(DateTime cutoff);
         Task DeleteAsync(int id);
+
+        Task<AnalyticsSummaryDTO> GetAnalyticsSummaryAsync();
+        Task<PageViewAnalyticsDTO> GetPageViewAnalyticsAsync();
+        Task<List<ProjectClickAnalyticsDTO>> GetProjectClickAnalyticsAsync();
     }
 }

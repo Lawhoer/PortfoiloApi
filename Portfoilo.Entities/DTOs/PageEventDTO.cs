@@ -47,4 +47,41 @@ namespace Portfoilo.Entities.DTOs
         [Required]
         public List<PageEventCreateDTO> Events { get; set; } = new();
     }
+
+    // ===== Analytics DTOs =====
+
+    public class PeriodStatDTO
+    {
+        public int Today { get; set; }
+        public int ThisWeek { get; set; }
+        public int ThisMonth { get; set; }
+        public int ThisYear { get; set; }
+        public int AllTime { get; set; }
+    }
+
+    public class DailyCountDTO
+    {
+        public DateOnly Date { get; set; }
+        public int Count { get; set; }
+    }
+
+    public class PageViewAnalyticsDTO
+    {
+        public PeriodStatDTO Totals { get; set; } = new();
+        public List<DailyCountDTO> Last30Days { get; set; } = new();
+    }
+
+    public class ProjectClickAnalyticsDTO
+    {
+        public int ProjectId { get; set; }
+        // Aynı session'ın aynı projeye birden fazla tıklaması 1 sayılır
+        public PeriodStatDTO UniqueClicks { get; set; } = new();
+    }
+
+    public class AnalyticsSummaryDTO
+    {
+        public PageViewAnalyticsDTO PageViews { get; set; } = new();
+        public List<ProjectClickAnalyticsDTO> ProjectClicks { get; set; } = new();
+        public int TotalUniqueSessions { get; set; }
+    }
 }

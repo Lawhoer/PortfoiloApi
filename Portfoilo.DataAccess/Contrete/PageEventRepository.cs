@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Portfoilo.DataAccess.Abstract;
 using Portfoilo.Entities;
+using Portfoilo.Entities.DTOs;
 
 namespace Portfoilo.DataAccess.Contrete
 {
@@ -54,6 +55,88 @@ namespace Portfoilo.DataAccess.Contrete
 
             _context.PageEvents.RemoveRange(old);
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<PageViewAnalyticsDTO> GetPageViewAnalyticsAsync()
+        {
+            var now = DateTime.UtcNow;
+            var todayStart = now.Date;
+            var weekStart = todayStart.AddDays(-(int)now.DayOfWeek);
+            var monthStart = new DateTime(now.Year, now.Month, 1);
+            var yearStart = new DateTime(now.Year, 1, 1);
+            var thirtyDaysAgo = todayStart.AddDays(-29);
+
+            var q = _context.PageEvents.Where(x => x.EventType == EventType.PageView);
+
+            var totals = new PeriodStatDTO
+            {
+                Today     = await q.CountAsync(x => x.CreatedAt >= todayStart),
+                ThisWeek  = await q.CountAsync(x => x.CreatedAt >= weekStart),
+                ThisMonth = await q.CountAsync(x => x.CreatedAt >= monthStart),
+                ThisYear  = await q.CountAsync(x => x.CreatedAt >= yearStart),
+                AllTime   = await q.CountAsync()
+            };
+
+            var dailyRaw = await q
+                .Where(x => x.CreatedAt >= thirtyDaysAgo)
+                .GroupBy(x => x.CreatedAt.Date)
+                .Select(g => new { Date = g.Key, Count = g.Count() })
+                .ToListAsync();
+
+            var last30Days = Enumerable.Range(0, 30)
+                .Select(i => todayStart.AddDays(-29 + i))
+                .Select(d => new DailyCountDTO
+                {
+                    Date  = DateOnly.FromDateTime(d),
+                    Count = dailyRaw.FirstOrDefault(r => r.Date == d)?.Count ?? 0
+                })
+                .ToList();
+
+            return new PageViewAnalyticsDTO { Totals = totals, Last30Days = last30Days };
+        }
+
+        public async Task<List<ProjectClickAnalyticsDTO>> GetProjectClickAnalyticsAsync()
+        {
+            var now = DateTime.UtcNow;
+            var todayStart = now.Date;
+            var weekStart = todayStart.AddDays(-(int)now.DayOfWeek);
+            var monthStart = new DateTime(now.Year, now.Month, 1);
+            var yearStart = new DateTime(now.Year, 1, 1);
+
+            // Her session+project kombinasyonunun ilk tıklama zamanını al
+            var uniqueClicks = await _context.PageEvents
+                .Where(x => x.EventType == EventType.ProjectClick && x.ProjectId != null)
+                .GroupBy(x => new { x.ProjectId, x.SessionId })
+                .Select(g => new
+                {
+                    ProjectId  = g.Key.ProjectId!.Value,
+                    FirstClick = g.Min(x => x.CreatedAt)
+                })
+                .ToListAsync();
+
+            return uniqueClicks
+                .GroupBy(x => x.ProjectId)
+                .Select(g => new ProjectClickAnalyticsDTO
+                {
+                    ProjectId = g.Key,
+                    UniqueClicks = new PeriodStatDTO
+                    {
+                        Today     = g.Count(x => x.FirstClick >= todayStart),
+                        ThisWeek  = g.Count(x => x.FirstClick >= weekStart),
+                        ThisMonth = g.Count(x => x.FirstClick >= monthStart),
+                        ThisYear  = g.Count(x => x.FirstClick >= yearStart),
+                        AllTime   = g.Count()
+                    }
+                })
+                .ToList();
+        }
+
+        public async Task<int> GetUniqueSessionCountAsync()
+        {
+            return await _context.PageEvents
+                .Select(x => x.SessionId)
+                .Distinct()
+                .CountAsync();
         }
     }
 }
