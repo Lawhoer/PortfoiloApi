@@ -166,6 +166,9 @@ namespace Portfoilo.DataAccess.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int?>("SocialId")
+                        .HasColumnType("int");
+
                     b.Property<string>("UserAgent")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
@@ -173,6 +176,8 @@ namespace Portfoilo.DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ProjectId");
+
+                    b.HasIndex("SocialId");
 
                     b.ToTable("PageEvents");
                 });
@@ -468,7 +473,13 @@ namespace Portfoilo.DataAccess.Migrations
                         .HasForeignKey("ProjectId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("Portfoilo.Entities.Social", "Social")
+                        .WithMany()
+                        .HasForeignKey("SocialId");
+
                     b.Navigation("Project");
+
+                    b.Navigation("Social");
                 });
 
             modelBuilder.Entity("Portfoilo.Entities.Playlist", b =>

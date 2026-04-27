@@ -38,6 +38,12 @@ namespace Portfoilo.DataAccess
 			.WithMany()
 			.HasForeignKey(e => e.ProjectId)
 			.OnDelete(DeleteBehavior.SetNull);
+
+		modelBuilder.Entity<PageEvent>()
+			.HasOne(e => e.Social)
+			.WithMany()
+			.HasForeignKey(e => e.SocialId)
+			.OnDelete(DeleteBehavior.ClientSetNull);
 	}
 	}
 }

@@ -43,6 +43,9 @@ namespace Portfoilo.Entities
         public int? ProjectId { get; set; }
         public Project? Project { get; set; }
 
+        public int? SocialId { get; set; }
+        public Social? Social { get; set; }
+
         // Ek JSON verisi (koordinatlar, değerler vs.)
         [MaxLength(1000)]
         public string? ExtraData { get; set; }

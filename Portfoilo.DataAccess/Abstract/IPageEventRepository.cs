@@ -9,10 +9,11 @@ namespace Portfoilo.DataAccess.Abstract
         Task<List<PageEvent>> GetByEventTypeAsync(EventType eventType);
         Task<List<PageEvent>> GetByPagePathAsync(string pagePath);
         Task<List<PageEvent>> GetByDateRangeAsync(DateTime from, DateTime to);
-        Task DeleteOlderThanAsync(DateTime cutoff);
+        Task<int> DeleteOlderThanAsync(DateTime cutoff);
 
         Task<PageViewAnalyticsDTO> GetPageViewAnalyticsAsync();
         Task<List<ProjectClickAnalyticsDTO>> GetProjectClickAnalyticsAsync();
+        Task<List<SocialClickAnalyticsDTO>> GetSocialClickAnalyticsAsync();
         Task<int> GetUniqueSessionCountAsync();
     }
 }

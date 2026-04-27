@@ -13,6 +13,7 @@ namespace Portfoilo.Entities.DTOs
         public string? UserAgent { get; set; }
         public string? IpAddress { get; set; }
         public int? ProjectId { get; set; }
+        public int? SocialId { get; set; }
         public string? ExtraData { get; set; }
         public DateTime CreatedAt { get; set; }
     }
@@ -37,6 +38,7 @@ namespace Portfoilo.Entities.DTOs
         public string SessionId { get; set; } = string.Empty;
 
         public int? ProjectId { get; set; }
+        public int? SocialId { get; set; }
 
         [MaxLength(1000)]
         public string? ExtraData { get; set; }
@@ -78,10 +80,18 @@ namespace Portfoilo.Entities.DTOs
         public PeriodStatDTO UniqueClicks { get; set; } = new();
     }
 
+    public class SocialClickAnalyticsDTO
+    {
+        public int SocialId { get; set; }
+        // Aynı session'ın aynı sosyal hesaba birden fazla tıklaması 1 sayılır
+        public PeriodStatDTO UniqueClicks { get; set; } = new();
+    }
+
     public class AnalyticsSummaryDTO
     {
         public PageViewAnalyticsDTO PageViews { get; set; } = new();
         public List<ProjectClickAnalyticsDTO> ProjectClicks { get; set; } = new();
+        public List<SocialClickAnalyticsDTO> SocialClicks { get; set; } = new();
         public int TotalUniqueSessions { get; set; }
     }
 }

@@ -85,9 +85,9 @@ namespace Portfoilo.Business.Concrete
             return results;
         }
 
-        public async Task DeleteOlderThanAsync(DateTime cutoff)
+        public async Task<int> DeleteOlderThanAsync(DateTime cutoff)
         {
-            await _repository.DeleteOlderThanAsync(cutoff);
+            return await _repository.DeleteOlderThanAsync(cutoff);
         }
 
         public async Task DeleteAsync(int id)
@@ -107,16 +107,23 @@ namespace Portfoilo.Business.Concrete
             return await _repository.GetProjectClickAnalyticsAsync();
         }
 
+        public async Task<List<SocialClickAnalyticsDTO>> GetSocialClickAnalyticsAsync()
+        {
+            return await _repository.GetSocialClickAnalyticsAsync();
+        }
+
         public async Task<AnalyticsSummaryDTO> GetAnalyticsSummaryAsync()
         {
             var pageViews     = await _repository.GetPageViewAnalyticsAsync();
             var projectClicks = await _repository.GetProjectClickAnalyticsAsync();
+            var socialClicks  = await _repository.GetSocialClickAnalyticsAsync();
             var uniqueSessions = await _repository.GetUniqueSessionCountAsync();
 
             return new AnalyticsSummaryDTO
             {
-                PageViews          = pageViews,
-                ProjectClicks      = projectClicks,
+                PageViews           = pageViews,
+                ProjectClicks       = projectClicks,
+                SocialClicks        = socialClicks,
                 TotalUniqueSessions = uniqueSessions
             };
         }

@@ -13,11 +13,12 @@ namespace Portfoilo.Business.Abstract
         Task<List<PageEventDTO>> GetByDateRangeAsync(DateTime from, DateTime to);
         Task<PageEventDTO> TrackAsync(PageEventCreateDTO dto, string? ipAddress, string? userAgent);
         Task<List<PageEventDTO>> TrackBatchAsync(PageEventBatchCreateDTO dto, string? ipAddress, string? userAgent);
-        Task DeleteOlderThanAsync(DateTime cutoff);
+        Task<int> DeleteOlderThanAsync(DateTime cutoff);
         Task DeleteAsync(int id);
 
         Task<AnalyticsSummaryDTO> GetAnalyticsSummaryAsync();
         Task<PageViewAnalyticsDTO> GetPageViewAnalyticsAsync();
         Task<List<ProjectClickAnalyticsDTO>> GetProjectClickAnalyticsAsync();
+        Task<List<SocialClickAnalyticsDTO>> GetSocialClickAnalyticsAsync();
     }
 }

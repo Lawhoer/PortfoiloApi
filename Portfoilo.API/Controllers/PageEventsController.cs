@@ -43,6 +43,14 @@ namespace Portfoilo.API.Controllers
             return Ok(result);
         }
 
+        [HttpGet("stats/socialclicks")]
+        //[Authorize]
+        public async Task<IActionResult> GetSocialClickAnalytics()
+        {
+            var result = await _service.GetSocialClickAnalyticsAsync();
+            return Ok(result);
+        }
+
         // ========== OKUMA İŞLEMLERİ (Admin) ==========
 
         [HttpGet]
@@ -132,8 +140,8 @@ namespace Portfoilo.API.Controllers
         //[Authorize]
         public async Task<IActionResult> Cleanup([FromQuery] DateTime before)
         {
-            await _service.DeleteOlderThanAsync(before);
-            return Ok(new { Message = $"{before:yyyy-MM-dd} tarihinden eski eventler silindi." });
+            var deletedCount = await _service.DeleteOlderThanAsync(before);
+            return Ok(new { DeletedCount = deletedCount, Message = $"{before:yyyy-MM-dd} tarihinden eski {deletedCount} event silindi." });
         }
     }
 }

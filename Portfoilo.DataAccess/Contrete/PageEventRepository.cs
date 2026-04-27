@@ -48,14 +48,11 @@ namespace Portfoilo.DataAccess.Contrete
                 .ToListAsync();
         }
 
-        public async Task DeleteOlderThanAsync(DateTime cutoff)
+        public async Task<int> DeleteOlderThanAsync(DateTime cutoff)
         {
-            var old = await _context.PageEvents
+            return await _context.PageEvents
                 .Where(x => x.CreatedAt < cutoff)
-                .ToListAsync();
-
-            _context.PageEvents.RemoveRange(old);
-            await _context.SaveChangesAsync();
+                .ExecuteDeleteAsync();
         }
 
         public async Task<PageViewAnalyticsDTO> GetPageViewAnalyticsAsync()
@@ -120,6 +117,41 @@ namespace Portfoilo.DataAccess.Contrete
                 .Select(g => new ProjectClickAnalyticsDTO
                 {
                     ProjectId = g.Key,
+                    UniqueClicks = new PeriodStatDTO
+                    {
+                        Today     = g.Count(x => x.FirstClick >= todayStart),
+                        ThisWeek  = g.Count(x => x.FirstClick >= weekStart),
+                        ThisMonth = g.Count(x => x.FirstClick >= monthStart),
+                        ThisYear  = g.Count(x => x.FirstClick >= yearStart),
+                        AllTime   = g.Count()
+                    }
+                })
+                .ToList();
+        }
+
+        public async Task<List<SocialClickAnalyticsDTO>> GetSocialClickAnalyticsAsync()
+        {
+            var now = TimeHelper.NowIstanbul;
+            var todayStart = now.Date;
+            var weekStart = todayStart.AddDays(-(int)now.DayOfWeek);
+            var monthStart = new DateTime(now.Year, now.Month, 1);
+            var yearStart = new DateTime(now.Year, 1, 1);
+
+            var uniqueClicks = await _context.PageEvents
+                .Where(x => x.EventType == EventType.Click && x.SocialId != null)
+                .GroupBy(x => new { x.SocialId, x.SessionId })
+                .Select(g => new
+                {
+                    SocialId   = g.Key.SocialId!.Value,
+                    FirstClick = g.Min(x => x.CreatedAt)
+                })
+                .ToListAsync();
+
+            return uniqueClicks
+                .GroupBy(x => x.SocialId)
+                .Select(g => new SocialClickAnalyticsDTO
+                {
+                    SocialId = g.Key,
                     UniqueClicks = new PeriodStatDTO
                     {
                         Today     = g.Count(x => x.FirstClick >= todayStart),
