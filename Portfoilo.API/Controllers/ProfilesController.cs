@@ -17,9 +17,10 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Get profile with all relations
+		/// Get profile with all relations, including messages (Admin only)
 		/// </summary>
 		[HttpGet("{id}/WithAllRelations")]
+		[Authorize]
 		public async Task<IActionResult> GetWithAllRelations(int id)
 		{
 			var result = await _profileService.GetWithAllRelationsAsync(id);
@@ -70,7 +71,7 @@ namespace Portfoilo.API.Controllers
 		/// Get profile with messages (Admin only)
 		/// </summary>
 		[HttpGet("{id}/WithMessages")]
-		//[Authorize]
+		[Authorize]
 		public async Task<IActionResult> GetWithMessages(int id)
 		{
 			var result = await _profileService.GetWithMessagesAsync(id);

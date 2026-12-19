@@ -13,7 +13,7 @@ Bu API'yi kullanan site ve yönetim paneli: [Portfoilo_Frontend](https://github.
 - İletişim mesajları ve okundu takibi
 - Dosya yükleme, geçici ve kalıcı silme
 - Sayfa görüntüleme, proje ve sosyal medya tıklama analizleri
-- JWT ile giriş, BCrypt ile şifre saklama
+- JWT ile korunan yönetim endpoint'leri, BCrypt ile şifre saklama
 - Merkezi hata yönetimi ve Serilog ile loglama
 - Swagger dokümantasyonu
 
@@ -64,18 +64,37 @@ Gerekenler: [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), SQL 
    cd PortfoiloApi
    ```
 
-2. `Portfoilo.API/appsettings.json` içinde `DefaultConnection` bağlantı cümlesini kendi SQL Server'ına göre düzenle ve `JwtSettings:Key` için kendi anahtarını belirle.
+2. `Portfoilo.API/appsettings.json` içinde `DefaultConnection` bağlantı cümlesini kendi SQL Server'ına göre düzenle.
 
-3. Veritabanını oluştur ve API'yi çalıştır:
+3. Token imzalamak için en az 32 karakterlik rastgele bir anahtar tanımla. Anahtar repoda tutulmaz, tanımlanmazsa API başlamaz:
+
+   ```bash
+   dotnet user-secrets set "JwtSettings:Key" "<rastgele-anahtar>" --project Portfoilo.API
+   ```
+
+   Canlı ortamda bunun yerine `JwtSettings__Key` ortam değişkenini kullan.
+
+4. Veritabanını oluştur ve API'yi çalıştır:
 
    ```bash
    dotnet ef database update --project Portfoilo.DataAccess --startup-project Portfoilo.API
    dotnet run --project Portfoilo.API
    ```
 
-4. `http://localhost:5241/swagger` adresini aç.
+5. `http://localhost:5241/swagger` adresini aç ve `POST /api/Admins/register` ile ilk yöneticiyi oluştur.
 
-> Geliştirme aşamasında çoğu endpoint'te yetkilendirme kapalıdır, yönetici kaydı ve CORS herkese açıktır. Canlıya almadan önce bunlar kapatılmalıdır.
+## Yetkilendirme
+
+`POST /api/Admins/login` bir JWT döndürür. Korumalı isteklerde bu token `Authorization: Bearer <token>` başlığıyla gönderilir.
+
+| Erişim | Endpoint'ler |
+| --- | --- |
+| Herkese açık | Portföy içeriğini okuma, iletişim mesajı gönderme, etkileşim kaydı, giriş |
+| Giriş gerekli | Ekleme, güncelleme, silme, dosya yükleme, mesajları okuma, analizler, yönetici işlemleri |
+
+Yönetici kaydı yalnızca hiç yönetici yokken herkese açıktır. İlk yönetici oluşturulduktan sonra giriş gerektirir.
+
+> CORS şu an tüm kaynaklara açıktır. Canlıya almadan önce kendi alan adınla sınırla.
 
 ## Geliştiren
 

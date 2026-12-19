@@ -41,7 +41,7 @@ try
 	}
 
 	app.UseStaticFiles();
-	//app.UseJwtAuthentication();
+	app.UseJwtAuthentication();
 	app.MapControllers();
 
 	Log.Information("Portfoilo API ba�ar�yla ba�lat�ld�");

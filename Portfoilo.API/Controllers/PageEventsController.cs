@@ -20,7 +20,7 @@ namespace Portfoilo.API.Controllers
         // ========== ANALİTİK (Admin) ==========
 
         [HttpGet("stats/summary")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetSummary()
         {
             var result = await _service.GetAnalyticsSummaryAsync();
@@ -28,7 +28,7 @@ namespace Portfoilo.API.Controllers
         }
 
         [HttpGet("stats/visits")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetPageViewAnalytics()
         {
             var result = await _service.GetPageViewAnalyticsAsync();
@@ -36,7 +36,7 @@ namespace Portfoilo.API.Controllers
         }
 
         [HttpGet("stats/projectclicks")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetProjectClickAnalytics()
         {
             var result = await _service.GetProjectClickAnalyticsAsync();
@@ -44,7 +44,7 @@ namespace Portfoilo.API.Controllers
         }
 
         [HttpGet("stats/socialclicks")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetSocialClickAnalytics()
         {
             var result = await _service.GetSocialClickAnalyticsAsync();
@@ -54,7 +54,7 @@ namespace Portfoilo.API.Controllers
         // ========== OKUMA İŞLEMLERİ (Admin) ==========
 
         [HttpGet]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetAll()
         {
             var result = await _service.GetAllAsync();
@@ -62,7 +62,7 @@ namespace Portfoilo.API.Controllers
         }
 
         [HttpGet("{id}")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetById(int id)
         {
             var result = await _service.GetByIdAsync(id);
@@ -70,7 +70,7 @@ namespace Portfoilo.API.Controllers
         }
 
         [HttpGet("BySession/{sessionId}")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetBySession(string sessionId)
         {
             var result = await _service.GetBySessionIdAsync(sessionId);
@@ -78,7 +78,7 @@ namespace Portfoilo.API.Controllers
         }
 
         [HttpGet("ByType/{eventType}")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetByType(EventType eventType)
         {
             var result = await _service.GetByEventTypeAsync(eventType);
@@ -86,7 +86,7 @@ namespace Portfoilo.API.Controllers
         }
 
         [HttpGet("ByPath")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetByPath([FromQuery] string path)
         {
             var result = await _service.GetByPagePathAsync(path);
@@ -94,7 +94,7 @@ namespace Portfoilo.API.Controllers
         }
 
         [HttpGet("ByDateRange")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetByDateRange([FromQuery] DateTime from, [FromQuery] DateTime to)
         {
             var result = await _service.GetByDateRangeAsync(from, to);
@@ -126,7 +126,7 @@ namespace Portfoilo.API.Controllers
         // ========== SİLME İŞLEMLERİ (Admin) ==========
 
         [HttpDelete("{id}")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> Delete(int id)
         {
             await _service.DeleteAsync(id);
@@ -137,7 +137,7 @@ namespace Portfoilo.API.Controllers
         /// Belirtilen tarihten eski tüm eventleri siler. Örnek: DELETE /api/pageevents/cleanup?before=2024-01-01
         /// </summary>
         [HttpDelete("cleanup")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> Cleanup([FromQuery] DateTime before)
         {
             var deletedCount = await _service.DeleteOlderThanAsync(before);

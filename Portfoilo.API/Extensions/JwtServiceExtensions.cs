@@ -22,6 +22,11 @@ namespace Portfoilo.API.Extensions
 
 			var jwtSettings = configuration.GetSection("JwtSettings").Get<JwtSettings>()!;
 
+			// HMAC-SHA256 en az 32 byte anahtar ister. Anahtar repoda tutulmaz.
+			if (Encoding.UTF8.GetByteCount(jwtSettings.Key ?? string.Empty) < 32)
+				throw new InvalidOperationException(
+					"JwtSettings:Key is missing or shorter than 32 bytes. Set it with 'dotnet user-secrets' or the JwtSettings__Key environment variable.");
+
 			// Authentication yapýlandýrmasý
 			services.AddAuthentication(options =>
 			{

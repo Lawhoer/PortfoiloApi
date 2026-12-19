@@ -53,7 +53,7 @@ namespace Portfoilo.API.Controllers
         /// Belirtilen profile ait tüm dosyaları (silinmişler dahil) listeler. (Admin)
         /// </summary>
         [HttpGet("ByProfile/{profileId}/All")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetByProfileIdWithDeleted(int profileId)
         {
             var result = await _fileService.GetByProfileIdWithDeletedAsync(profileId);
@@ -99,7 +99,7 @@ namespace Portfoilo.API.Controllers
         /// Desteklenen kategoriler: images, audio, video, documents, other
         /// </summary>
         [HttpPost("upload")]
-        //[Authorize]
+        [Authorize]
         [RequestSizeLimit(104_857_600)] // 100 MB
         public async Task<IActionResult> Upload([FromForm] int profileId, IFormFile file)
         {
@@ -118,7 +118,7 @@ namespace Portfoilo.API.Controllers
         /// Dosyayı soft-delete yapar (fiziksel dosyaya dokunmaz). (Admin)
         /// </summary>
         [HttpDelete("{id}")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> SoftDelete(int id)
         {
             await _fileService.SoftDeleteAsync(id);
@@ -129,7 +129,7 @@ namespace Portfoilo.API.Controllers
         /// Dosyayı hem DB'den hem sunucudan kalıcı olarak siler. (Admin)
         /// </summary>
         [HttpDelete("{id}/permanent")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> PermanentDelete(int id)
         {
             var webRootPath = _env.WebRootPath

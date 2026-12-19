@@ -29,12 +29,16 @@ namespace Portfoilo.API.Controllers
 		}
 
 		/// <summary>
-		/// Yeni admin oluşturur (İlk kurulum için - Production'da kapatılmalı)
+		/// Yeni admin oluşturur. Hiç admin yoksa (ilk kurulum) herkese açıktır, sonrasında giriş gerektirir.
 		/// </summary>
 		[HttpPost("register")]
-		[AllowAnonymous] // TODO: Production'da bu endpoint kapatılmalı veya [Authorize] yapılmalı
+		[AllowAnonymous]
 		public async Task<IActionResult> Register([FromBody] AdminCreateDTO createDto)
 		{
+			var isAuthenticated = User.Identity?.IsAuthenticated == true;
+			if (!isAuthenticated && (await _adminService.GetAllAsync()).Any())
+				return Unauthorized(new { Message = "Yeni admin eklemek için giriş yapmalısınız." });
+
 			var admin = await _adminService.AddAsync(createDto);
 			return CreatedAtAction(nameof(GetById), new { id = admin.Id }, admin);
 		}
