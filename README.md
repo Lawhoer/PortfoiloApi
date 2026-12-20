@@ -60,8 +60,8 @@ Gerekenler: [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), SQL 
 1. Repoyu klonla:
 
    ```bash
-   git clone https://github.com/Lawhoer/PortfolioApi.git
-   cd PortfolioApi
+   git clone https://github.com/Lawhoer/Portfolio_Api.git
+   cd Portfolio_Api
    ```
 
 2. `Portfoilo.API/appsettings.json` içinde `DefaultConnection` bağlantı cümlesini kendi SQL Server'ına göre düzenle.
