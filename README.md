@@ -1,8 +1,8 @@
-# Portfoilo API
+# Portfolio API
 
 Kişisel portföy sitesi için .NET 8 ile geliştirilmiş REST API. Profil, kariyer, proje ve mesaj verilerini yönetir; ziyaretçi etkileşimlerini kaydedip istatistiklere dönüştürür.
 
-Bu API'yi kullanan site ve yönetim paneli: [Portfoilo_Frontend](https://github.com/Lawhoer/Portfoilo_Frontend)
+Bu API'yi kullanan site ve yönetim paneli: [Portfolio_Frontend](https://github.com/Lawhoer/Portfolio_Frontend)
 
 ![Swagger arayüzünde proje endpoint'leri](screenshots/swagger.png)
 
@@ -60,8 +60,8 @@ Gerekenler: [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0), SQL 
 1. Repoyu klonla:
 
    ```bash
-   git clone https://github.com/Lawhoer/PortfoiloApi.git
-   cd PortfoiloApi
+   git clone https://github.com/Lawhoer/PortfolioApi.git
+   cd PortfolioApi
    ```
 
 2. `Portfoilo.API/appsettings.json` içinde `DefaultConnection` bağlantı cümlesini kendi SQL Server'ına göre düzenle.
