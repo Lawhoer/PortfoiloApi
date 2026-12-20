@@ -363,3 +363,7 @@ MigrationBackup/
 FodyWeavers.xsd
 /Portfoilo.API/wwwroot/files/images
 /Portfoilo.API/wwwroot/files/audio
+
+# Yerel araç ayarları
+.claude/
+testsprite_tests/
